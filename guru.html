@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Panel Guru - MA Sunan Kalijaga</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <style>
+    :root {
+      --emerald-dark: #064e3b;
+      --emerald: #047857;
+      --emerald-soft: #ecfdf5;
+      --gold: #d97706;
+      --gold-light: #fbbf24;
+      --bg: #f4f7f5;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --radius: 18px;
+      --shadow: 0 10px 30px rgba(6, 78, 59, 0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; overflow-x: hidden; }
+
+    .topbar {
+      background: linear-gradient(135deg, var(--emerald-dark), var(--emerald));
+      color: #fff; padding: 14px 18px; display: flex; align-items: center; justify-content: space-between;
+      position: sticky; top: 0; z-index: 100;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-logo {
+      width: 40px; height: 40px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      display: flex; align-items: center; justify-content: center; font-size: 20px;
+    }
+    .brand h1 { font-size: 16px; font-weight: 800; }
+    .brand p { font-size: 11px; color: #d1fae5; }
+
+    .container { max-width: 1080px; margin: 0 auto; padding: 16px; padding-bottom: 90px; }
+    .card {
+      background: var(--card); border-radius: var(--radius); padding: 20px;
+      box-shadow: var(--shadow); margin-bottom: 16px; border: 1px solid rgba(4, 120, 87, 0.08);
+    }
+    .hero-3d {
+      display: flex; flex-direction: column; align-items: center; text-align: center;
+      padding: 24px 16px; background: linear-gradient(160deg, #064e3b 0%, #047857 100%);
+      color: #fff; border-radius: 22px; margin-bottom: 18px;
+    }
+    .badge-3d {
+      width: 74px; height: 74px; border-radius: 22px;
+      background: linear-gradient(145deg, #fde68a, var(--gold));
+      display: flex; align-items: center; justify-content: center; font-size: 36px; margin-bottom: 12px;
+    }
+    label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 6px; color: var(--emerald-dark); }
+    input, select, textarea {
+      width: 100%; min-height: 46px; padding: 10px 14px; border-radius: 12px;
+      border: 1.5px solid #cbd5e1; font-size: 15px; background: #f8fafc; margin-bottom: 12px;
+    }
+    .btn {
+      min-height: 46px; padding: 10px 18px; border: none; border-radius: 12px;
+      font-size: 15px; font-weight: 700; cursor: pointer; display: inline-flex;
+      align-items: center; justify-content: center; gap: 8px;
+    }
+    .btn-primary { background: linear-gradient(135deg, var(--emerald), var(--emerald-dark)); color: #fff; width: 100%; }
+    .btn-gold { background: linear-gradient(135deg, var(--gold-light), var(--gold)); color: #1e293b; }
+    .btn-sm { min-height: 36px; padding: 6px 12px; font-size: 13px; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .stat-box {
+      background: linear-gradient(135deg, #fff, var(--emerald-soft)); padding: 16px;
+      border-radius: 16px; border-left: 5px solid var(--gold); box-shadow: var(--shadow);
+    }
+    .stat-box h3 { font-size: 26px; color: var(--emerald-dark); }
+    .stat-box p { font-size: 12px; color: var(--muted); font-weight: 600; }
+
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; background: #fff; border-top: 1px solid #e2e8f0;
+      display: flex; justify-content: space-around; padding: 8px 4px; z-index: 120;
+    }
+    .bottom-nav button {
+      background: none; border: none; font-size: 11px; font-weight: 700;
+      color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer;
+    }
+    .bottom-nav button.active { color: var(--emerald); }
+
+    .table-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid #e2e8f0; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid #e2e8f0; white-space: nowrap; }
+    th { background: var(--emerald-soft); color: var(--emerald-dark); }
+
+    .hidden { display: none !important; }
+    #loader {
+      position: fixed; inset: 0; background: rgba(6, 78, 59, 0.55);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 999; color: #fff;
+    }
+    .spinner {
+      width: 44px; height: 44px; border: 4px solid rgba(255,255,255,0.3);
+      border-top-color: var(--gold-light); border-radius: 50%; animation: spin 0.8s linear infinite; margin-bottom: 10px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @media (min-width: 768px) { .login-box { max-width: 440px; margin: 20px auto; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo">🕌</div>
+      <div>
+        <h1>MA SUNAN KALIJAGA</h1>
+        <p>Panel Guru & Panitia</p>
+      </div>
+    </div>
+    <button id="btnLogout" class="btn btn-gold btn-sm hidden" onclick="logout()">Keluar</button>
+  </header>
+
+  <div id="loader" class="hidden">
+    <div class="spinner"></div>
+    <div id="loaderText">Memuat data...</div>
+  </div>
+
+  <main class="container">
+    <!-- LOGIN GURU -->
+    <section id="viewLogin" class="login-box">
+      <div class="hero-3d">
+        <div class="badge-3d">👨‍🏫</div>
+        <h2 style="font-size:20px;">Login Guru / Admin</h2>
+        <p style="font-size:13px;color:#d1fae5;">Kelola siswa, soal, jadwal, dan nilai</p>
+      </div>
+      <div class="card">
+        <label>Username</label>
+        <input type="text" id="loginUser" placeholder="Masukkan username" />
+        <label>Password</label>
+        <input type="password" id="loginPass" placeholder="Masukkan password" />
+        <button class="btn btn-primary" onclick="doLoginGuru()">Masuk Dashboard Guru</button>
+      </div>
+    </section>
+
+    <!-- DASHBOARD GURU -->
+    <section id="viewGuru" class="hidden">
+      <div id="gTabHome">
+        <h2 style="margin-bottom:12px;color:var(--emerald-dark);">Dashboard Guru</h2>
+        <div class="grid-3">
+          <div class="stat-box"><h3 id="stSiswa">0</h3><p>Total Siswa</p></div>
+          <div class="stat-box"><h3 id="stMapel">0</h3><p>Mata Pelajaran</p></div>
+          <div class="stat-box"><h3 id="stUjian">0</h3><p>Ujian Aktif</p></div>
+          <div class="stat-box"><h3 id="stSoal">0</h3><p>Total Bank Soal</p></div>
+        </div>
+      </div>
+
+      <div id="gTabSiswa" class="hidden">
+        <div class="card">
+          <h3 style="margin-bottom:12px;">➕ Tambah Siswa</h3>
+          <input type="text" id="inNisn" placeholder="NISN" />
+          <input type="text" id="inNama" placeholder="Nama Lengkap" />
+          <input type="text" id="inKelas" placeholder="Kelas (contoh: X IPA 1)" />
+          <button class="btn btn-primary" onclick="simpanSiswa()">Simpan Siswa</button>
+        </div>
+        <div class="card">
+          <h3 style="margin-bottom:8px;">📤 Import Massal (Excel/CSV)</h3>
+          <input type="file" accept=".xlsx,.xls,.csv" onchange="uploadExcelSiswa(this)" />
+        </div>
+      </div>
+
+      <div id="gTabSoal" class="hidden">
+        <div class="card">
+          <h3 style="margin-bottom:12px;">📝 Tambah Soal Manual</h3>
+          <input type="text" id="sKodeMapel" placeholder="Kode Mapel (contoh: FQH10)" />
+          <textarea id="sPertanyaan" rows="3" placeholder="Tulis pertanyaan..."></textarea>
+          <input type="text" id="sA" placeholder="Opsi A" />
+          <input type="text" id="sB" placeholder="Opsi B" />
+          <input type="text" id="sC" placeholder="Opsi C" />
+          <input type="text" id="sD" placeholder="Opsi D" />
+          <input type="text" id="sE" placeholder="Opsi E" />
+          <select id="sKunci">
+            <option value="A">Kunci: A</option><option value="B">Kunci: B</option>
+            <option value="C">Kunci: C</option><option value="D">Kunci: D</option><option value="E">Kunci: E</option>
+          </select>
+          <button class="btn btn-primary" onclick="simpanSoal()">Simpan Soal</button>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-bottom:12px;">📅 Buat Jadwal Ujian</h3>
+          <input type="text" id="jKode" placeholder="Kode Ujian (contoh: UJ-FQH-X)" />
+          <input type="text" id="jMapel" placeholder="Kode Mapel (contoh: FQH10)" />
+          <input type="text" id="jKelas" placeholder="Kelas (contoh: X IPA 1)" />
+          <input type="date" id="jTgl" />
+          <input type="time" id="jJam" value="07:30" />
+          <input type="number" id="jDurasi" placeholder="Durasi (menit)" value="60" />
+          <button class="btn btn-gold" style="width:100%;" onclick="simpanJadwal()">Simpan Jadwal</button>
+        </div>
+      </div>
+
+      <div id="gTabNilai" class="hidden">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+            <h3>📊 Rekap Nilai Kelas</h3>
+            <button class="btn btn-gold btn-sm" onclick="exportExcelNilai()">Export Excel</button>
+          </div>
+          <div class="grid-3" id="nilaiStats"></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>NISN</th><th>Nama</th><th>Kelas</th><th>Mapel</th><th>Benar</th><th>Salah</th><th>Nilai</th></tr></thead>
+              <tbody id="tbodyNilai"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <nav class="bottom-nav">
+        <button class="active" onclick="guruTab('gTabHome', this)">🏠<span>Beranda</span></button>
+        <button onclick="guruTab('gTabSiswa', this)">👥<span>Siswa</span></button>
+        <button onclick="guruTab('gTabSoal', this)">📝<span>Soal & Jadwal</span></button>
+        <button onclick="loadRekap(); guruTab('gTabNilai', this)">📊<span>Nilai</span></button>
+      </nav>
+    </section>
+  </main>
+
+  <script>
+    const API_URL = "GANTI_DENGAN_URL_WEB_APP_ANDA";
+    let rekapCache = [];
+
+    function showLoader(show, text = "Memuat...") {
+      document.getElementById("loaderText").innerText = text;
+      document.getElementById("loader").classList.toggle("hidden", !show);
+    }
+
+    function showView(id) {
+      document.getElementById("viewLogin").classList.toggle("hidden", id !== "viewLogin");
+      document.getElementById("viewGuru").classList.toggle("hidden", id !== "viewGuru");
+      document.getElementById("btnLogout").classList.toggle("hidden", id === "viewLogin");
+    }
+
+    async function api(action, payload = {}) {
+      showLoader(true);
+      try {
+        const res = await fetch(API_URL, { method: "POST", body: JSON.stringify({ action, ...payload }) });
+        return await res.json();
+      } catch (err) {
+        alert("Koneksi bermasalah: " + err.message);
+        return { success: false };
+      } finally {
+        showLoader(false);
+      }
+    }
+
+    async function doLoginGuru() {
+      const username = document.getElementById("loginUser").value.trim();
+      const password = document.getElementById("loginPass").value.trim();
+      if (!username || !password) return alert("Lengkapi username & password.");
+      const res = await api("loginGuru", { username, password });
+      if (!res.success) return alert(res.message);
+      showView("viewGuru");
+      loadDashboardGuru();
+    }
+
+    function logout() { showView("viewLogin"); }
+
+    function guruTab(tabId, btn) {
+      ["gTabHome", "gTabSiswa", "gTabSoal", "gTabNilai"].forEach(t =>
+        document.getElementById(t).classList.toggle("hidden", t !== tabId)
+      );
+      document.querySelectorAll(".bottom-nav button").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+    }
+
+    async function loadDashboardGuru() {
+      const res = await api("getDashboardGuru");
+      if (!res.success) return;
+      document.getElementById("stSiswa").innerText = res.stats.totalSiswa;
+      document.getElementById("stMapel").innerText = res.stats.totalMapel;
+      document.getElementById("stUjian").innerText = res.stats.ujianAktif;
+      document.getElementById("stSoal").innerText = res.stats.totalSoal;
+    }
+
+    async function simpanSiswa() {
+      const res = await api("tambahSiswa", {
+        nisn: document.getElementById("inNisn").value,
+        nama: document.getElementById("inNama").value,
+        kelas: document.getElementById("inKelas").value
+      });
+      alert(res.message); loadDashboardGuru();
+    }
+
+    function uploadExcelSiswa(input) {
+      const file = input.files[0]; if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async (e) => {
+        const wb = XLSX.read(e.target.result, { type: "binary" });
+        const data = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]]);
+        const res = await api("importSiswa", { data });
+        alert(res.message); loadDashboardGuru();
+      };
+      reader.readAsBinaryString(file);
+    }
+
+    async function simpanSoal() {
+      const res = await api("tambahSoal", {
+        kodeMapel: document.getElementById("sKodeMapel").value,
+        pertanyaan: document.getElementById("sPertanyaan").value,
+        a: document.getElementById("sA").value, b: document.getElementById("sB").value,
+        c: document.getElementById("sC").value, d: document.getElementById("sD").value,
+        e: document.getElementById("sE").value, kunci: document.getElementById("sKunci").value
+      });
+      alert(res.message); loadDashboardGuru();
+    }
+
+    async function simpanJadwal() {
+      const res = await api("simpanJadwal", {
+        kodeUjian: document.getElementById("jKode").value,
+        mapel: document.getElementById("jMapel").value,
+        kelas: document.getElementById("jKelas").value,
+        tanggal: document.getElementById("jTgl").value,
+        jamMulai: document.getElementById("jJam").value,
+        durasi: document.getElementById("jDurasi").value
+      });
+      alert(res.message); loadDashboardGuru();
+    }
+
+    async function loadRekap() {
+      const res = await api("getRekapNilai");
+      if (!res.success) return;
+      rekapCache = res.data;
+      const vals = res.data.map(r => Number(r.Nilai_Akhir) || 0);
+      const avg = vals.length ? (vals.reduce((a, b) => a + b, 0) / vals.length).toFixed(1) : 0;
+      const max = vals.length ? Math.max(...vals) : 0;
+      const min = vals.length ? Math.min(...vals) : 0;
+      document.getElementById("nilaiStats").innerHTML = `
+        <div class="stat-box"><h3>${avg}</h3><p>Rata-rata</p></div>
+        <div class="stat-box"><h3>${max}</h3><p>Tertinggi</p></div>
+        <div class="stat-box"><h3>${min}</h3><p>Terendah</p></div>
+      `;
+      document.getElementById("tbodyNilai").innerHTML = res.data.map(r =>
+        `<tr><td>${r.NISN}</td><td>${r.Nama}</td><td>${r.Kelas}</td><td>${r.Mapel}</td><td>${r.Benar}</td><td>${r.Salah}</td><td><b>${r.Nilai_Akhir}</b></td></tr>`
+      ).join("");
+    }
+
+    function exportExcelNilai() {
+      if (!rekapCache.length) return alert("Belum ada data nilai.");
+      const ws = XLSX.utils.json_to_sheet(rekapCache);
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, "RekapNilai");
+      XLSX.writeFile(wb, "Rekap_Nilai_MA_Sunan_Kalijaga.xlsx");
+    }
+  </script>
+</body>
+</html>
