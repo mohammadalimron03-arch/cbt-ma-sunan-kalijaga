@@ -5,38 +5,168 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CBT Siswa - MA Sunan Kalijaga</title>
   <style>
-    :root { --primary: #0f766e; --primary-dark: #115e59; --bg: #f1f5f9; --card: #ffffff; --text: #0f172a; --muted: #64748b; --border: #cbd5e1; }
+    :root {
+      --primary: #10b981;
+      --primary-dark: #047857;
+      --accent: #f59e0b;
+      --glass: rgba(6, 46, 36, 0.72);
+      --glass-strong: rgba(5, 34, 27, 0.86);
+      --glass-light: rgba(255, 255, 255, 0.12);
+      --border: rgba(255, 255, 255, 0.24);
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+    }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); }
-    header { background: var(--primary); color: #fff; padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      background:
+        linear-gradient(165deg, rgba(2, 24, 18, 0.84), rgba(6, 78, 59, 0.76) 55%, rgba(2, 20, 15, 0.9)),
+        url("./login-banner.png") center/cover fixed no-repeat;
+      perspective: 1200px;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--glass-strong);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    }
     .brand { display: flex; align-items: center; gap: 10px; }
-    .brand img { width: 38px; height: 38px; object-fit: cover; border-radius: 8px; border: 1px solid rgba(255,255,255,.4); }
-    .container { max-width: 980px; margin: 20px auto; padding: 0 16px; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-bottom: 16px; box-shadow: 0 2px 8px rgba(0,0,0,.04); }
+    .brand img {
+      width: 42px;
+      height: 42px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
+    }
+    .container { max-width: 1020px; margin: 24px auto; padding: 0 16px; }
+    .card {
+      background: var(--glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      margin-bottom: 18px;
+      box-shadow:
+        0 18px 36px rgba(0, 0, 0, 0.42),
+        inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      transform-style: preserve-3d;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+    .card:hover {
+      box-shadow:
+        0 24px 44px rgba(0, 0, 0, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.32);
+    }
     .hidden { display: none !important; }
-    .banner-login { width: 100%; max-height: 220px; object-fit: cover; object-position: top; border-radius: 10px; border: 1px solid var(--border); margin-bottom: 14px; }
-    label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; }
-    input, button { padding: 10px 14px; border-radius: 8px; border: 1px solid var(--border); font-size: 15px; }
-    input { width: 100%; }
-    button { background: var(--primary); color: #fff; border: none; font-weight: 600; cursor: pointer; }
-    button:hover { background: var(--primary-dark); }
-    button.secondary { background: #e2e8f0; color: var(--text); }
-    button.danger { background: #dc2626; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
-    .exam-layout { display: grid; grid-template-columns: 1fr 250px; gap: 16px; }
+    .banner-login {
+      width: 100%;
+      max-height: 210px;
+      object-fit: cover;
+      object-position: top;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.38);
+    }
+    label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; color: #ecfdf5; }
+    input, select {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      font-size: 15px;
+      color: #fff;
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(6px);
+      outline: none;
+    }
+    select option { background: #064e3b; color: #fff; }
+    input::placeholder { color: rgba(255, 255, 255, 0.65); }
+    button {
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      color: #fff;
+      background: linear-gradient(180deg, #10b981, #047857);
+      box-shadow: 0 5px 0 #022c22, 0 10px 20px rgba(0, 0, 0, 0.35);
+      transform: translateY(0);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease;
+    }
+    button:hover { filter: brightness(1.06); transform: translateY(-2px); box-shadow: 0 7px 0 #022c22, 0 14px 24px rgba(0, 0, 0, 0.42); }
+    button:active { transform: translateY(3px); box-shadow: 0 2px 0 #022c22, 0 5px 10px rgba(0, 0, 0, 0.3); }
+    button.secondary {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0.12));
+      box-shadow: 0 5px 0 rgba(15, 23, 42, 0.65), 0 10px 18px rgba(0, 0, 0, 0.3);
+    }
+    button.danger {
+      background: linear-gradient(180deg, #ef4444, #b91c1c);
+      box-shadow: 0 5px 0 #450a0a, 0 10px 20px rgba(0, 0, 0, 0.38);
+    }
+    .mapel-bar { display: flex; gap: 10px; flex-wrap: wrap; align-items: end; margin-bottom: 16px; }
+    .mapel-bar > div { flex: 1 1 260px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(265px, 1fr)); gap: 14px; }
+    .mapel-card {
+      background: var(--glass-light);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+    .mapel-card:hover { transform: translateY(-4px) rotateX(2deg); border-color: rgba(16, 185, 129, 0.75); }
+    .exam-layout { display: grid; grid-template-columns: 1fr 260px; gap: 16px; }
     @media (max-width: 780px) { .exam-layout { grid-template-columns: 1fr; } }
-    .option { display: flex; align-items: center; gap: 10px; border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; margin-bottom: 8px; cursor: pointer; }
-    .option input { width: auto; }
-    .nav-nums { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 14px; }
-    .num-btn { padding: 8px 0; border-radius: 6px; border: 1px solid var(--border); background: #fff; color: var(--text); font-weight: 600; }
-    .num-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-    .num-btn.answered { background: #ccfbf1; border-color: var(--primary); color: var(--primary-dark); }
-    .toolbar { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border); }
-    table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    th, td { border-bottom: 1px solid var(--border); padding: 9px 8px; text-align: left; }
-    .badge { display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; background: #e2e8f0; }
-    .badge.ok { background: #dcfce7; color: #166534; }
-    #loading { position: fixed; inset: 0; background: rgba(15,23,42,.45); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 600; z-index: 99; }
+    .option {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 14px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.12s ease;
+    }
+    .option:hover { background: rgba(16, 185, 129, 0.22); transform: translateX(3px); }
+    .option input { width: auto; accent-color: var(--primary); }
+    .nav-nums { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; margin-bottom: 14px; }
+    .num-btn { padding: 8px 0; border-radius: 10px; font-size: 14px; }
+    .num-btn.active { background: linear-gradient(180deg, #fbbf24, #d97706); color: #0f172a; box-shadow: 0 4px 0 #78350f; }
+    .num-btn.answered { background: linear-gradient(180deg, #34d399, #059669); color: #022c22; }
+    .toolbar { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border); }
+    .badge { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; background: rgba(255, 255, 255, 0.18); }
+    .badge.ok { background: rgba(16, 185, 129, 0.3); color: #d1fae5; border: 1px solid rgba(110, 231, 183, 0.5); }
+    #loading {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 24, 18, 0.65);
+      backdrop-filter: blur(6px);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: 700;
+      z-index: 99;
+    }
   </style>
 </head>
 <body>
@@ -47,7 +177,7 @@
       <img src="./login-banner.png" alt="Logo CBT MA Sunan Kalijaga" onerror="this.style.display='none'" />
       <div>
         <strong>CBT MA SUNAN KALIJAGA</strong>
-        <div style="font-size:12px;opacity:.9;">Portal Ujian Siswa</div>
+        <div style="font-size:12px;color:var(--muted);">Portal Ujian Siswa</div>
       </div>
     </div>
     <div id="userBar" class="hidden" style="display:flex;align-items:center;gap:10px;">
@@ -58,10 +188,10 @@
 
   <div class="container">
     <!-- LOGIN -->
-    <section id="loginView" class="card" style="max-width:460px;margin:28px auto;">
+    <section id="loginView" class="card" style="max-width:460px;margin:24px auto;">
       <img src="./login-banner.png" alt="Banner CBT MA Sunan Kalijaga" class="banner-login" onerror="this.style.display='none'" />
       <h2 style="margin-top:0;">Login Siswa</h2>
-      <p style="color:var(--muted);font-size:14px;">Masukkan NISN yang terdaftar di panitia ujian.</p>
+      <p style="color:var(--muted);font-size:14px;">Masukkan NISN untuk memilih mata pelajaran yang diujikan.</p>
       <div style="margin-bottom:14px;">
         <label for="nisnInput">NISN</label>
         <input id="nisnInput" type="text" placeholder="Contoh: 0081234501" autocomplete="off" onkeydown="if(event.key==='Enter')loginSiswa()" />
@@ -69,18 +199,19 @@
       <button type="button" style="width:100%;" onclick="loginSiswa()">Masuk</button>
     </section>
 
-    <!-- DASHBOARD -->
+    <!-- PILIH MAPEL -->
     <section id="dashboardView" class="hidden">
       <div class="card">
-        <h3 style="margin-top:0;">Jadwal Ujian Tersedia</h3>
+        <img src="./login-banner.png" alt="Banner Ujian" class="banner-login" style="max-height:140px;" onerror="this.style.display='none'" />
+        <h3 style="margin-top:0;">Pilih Mata Pelajaran yang Akan Diujikan</h3>
+        <div class="mapel-bar">
+          <div>
+            <label for="mapelSelect">Daftar Mapel</label>
+            <select id="mapelSelect" onchange="renderJadwalCards()"></select>
+          </div>
+          <button type="button" onclick="mulaiDariDropdown()">Mulai Mapel Terpilih</button>
+        </div>
         <div id="jadwalList" class="grid"></div>
-      </div>
-      <div class="card">
-        <h3 style="margin-top:0;">Riwayat Nilai</h3>
-        <table>
-          <thead><tr><th>Mapel</th><th>Benar</th><th>Salah</th><th>Nilai</th><th>Waktu</th></tr></thead>
-          <tbody id="riwayatBody"></tbody>
-        </table>
       </div>
     </section>
 
@@ -91,17 +222,17 @@
           <strong id="examTitle">Ujian</strong>
           <div id="examMeta" style="font-size:13px;color:var(--muted);"></div>
         </div>
-        <div style="font-size:18px;font-weight:700;color:var(--primary-dark);" id="timerText">00:00</div>
+        <div style="font-size:19px;font-weight:800;color:#fde68a;" id="timerText">00:00</div>
       </div>
 
       <div class="exam-layout">
         <div class="card">
-          <div id="questionHeader" style="font-weight:700;margin-bottom:8px;"></div>
-          <div id="questionText" style="font-size:16px;margin-bottom:16px;line-height:1.5;"></div>
+          <div id="questionHeader" style="font-weight:700;margin-bottom:8px;color:#6ee7b7;"></div>
+          <div id="questionText" style="font-size:17px;margin-bottom:16px;line-height:1.55;"></div>
           <div id="optionsBox"></div>
 
           <div class="toolbar">
-            <div style="display:flex;gap:8px;">
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
               <button type="button" class="secondary" onclick="prevSoal()">Sebelumnya</button>
               <button type="button" class="secondary" onclick="nextSoal()">Berikutnya</button>
             </div>
@@ -117,11 +248,13 @@
       </div>
     </section>
 
-    <!-- HASIL -->
-    <section id="resultView" class="card hidden" style="text-align:center;">
-      <h2 style="margin-top:0;">Ujian Selesai</h2>
-      <p id="resultSummary" style="font-size:16px;"></p>
-      <button type="button" onclick="kembaliDashboard()">Kembali ke Daftar Ujian</button>
+    <!-- KONFIRMASI SELESAI (TANPA NILAI) -->
+    <section id="resultView" class="card hidden" style="text-align:center;max-width:540px;margin:30px auto;">
+      <h2 style="margin-top:0;">Tugas / Ujian Terkirim</h2>
+      <p style="font-size:16px;color:var(--muted);line-height:1.6;">
+        Jawaban Anda sudah tersimpan dengan aman. Hasil dan penilaian dikelola oleh guru/panitia.
+      </p>
+      <button type="button" onclick="kembaliDashboard()">Pilih Mapel Lain</button>
     </section>
   </div>
 
@@ -197,43 +330,63 @@
 
     async function loadDashboard() {
       const data = await apiPost({ action: "getDashboardSiswa", nisn: siswa.nisn, kelas: siswa.kelas });
-      if (!data.success) return alert(data.message || "Gagal memuat jadwal.");
+      if (!data.success) return alert(data.message || "Gagal memuat daftar mapel.");
       showView("dashboardView");
 
       jadwalCache = data.ujian || [];
-      const box = document.getElementById("jadwalList");
-      box.innerHTML = "";
+      const select = document.getElementById("mapelSelect");
+      select.innerHTML = "";
+
       if (jadwalCache.length === 0) {
-        box.innerHTML = "<p style='color:var(--muted)'>Belum ada jadwal ujian aktif untuk kelas Anda.</p>";
+        select.innerHTML = "<option value=''>Belum ada mapel aktif</option>";
       } else {
         jadwalCache.forEach((u, idx) => {
-          const el = document.createElement("div");
-          el.style.cssText = "border:1px solid var(--border);border-radius:10px;padding:14px;";
-          el.innerHTML = `
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-              <strong>${u.namaMapel}</strong>
-              <span class="badge ${u.sudahSelesai ? "ok" : ""}">${u.sudahSelesai ? "Selesai" : "Aktif"}</span>
-            </div>
-            <div style="font-size:13px;color:var(--muted);margin:8px 0;">
-              Kode: ${u.kodeUjian}<br>
-              Tanggal: ${u.tanggal} | Jam: ${u.jamMulai}<br>
-              Durasi: ${u.durasi} menit
-            </div>
-            ${u.sudahSelesai ? "" : `<button type="button" onclick="mulaiUjianByIndex(\${idx})">Mulai Ujian</button>`}
-          `;
-          box.appendChild(el);
+          const opt = document.createElement("option");
+          opt.value = String(idx);
+          opt.textContent = `${u.namaMapel} (${u.kodeUjian})${u.sudahSelesai ? " - Sudah Dikirim" : ""}`;
+          select.appendChild(opt);
         });
+      }
+      renderJadwalCards();
+    }
+
+    function renderJadwalCards() {
+      const box = document.getElementById("jadwalList");
+      const selectedIdx = document.getElementById("mapelSelect").value;
+      box.innerHTML = "";
+
+      if (jadwalCache.length === 0) {
+        box.innerHTML = "<p style='color:var(--muted)'>Belum ada jadwal mata pelajaran aktif untuk kelas Anda.</p>";
+        return;
       }
 
-      const rBody = document.getElementById("riwayatBody");
-      rBody.innerHTML = "";
-      if (!data.riwayat || data.riwayat.length === 0) {
-        rBody.innerHTML = "<tr><td colspan='5' style='color:var(--muted)'>Belum ada riwayat nilai.</td></tr>";
-      } else {
-        data.riwayat.forEach(r => {
-          rBody.innerHTML += `<tr><td>${r.mapel}</td><td>${r.benar}</td><td>${r.salah}</td><td><strong>${r.nilai}</strong></td><td>${r.waktu}</td></tr>`;
-        });
-      }
+      jadwalCache.forEach((u, idx) => {
+        const isSelected = String(idx) === String(selectedIdx);
+        const el = document.createElement("div");
+        el.className = "mapel-card";
+        if (isSelected) el.style.borderColor = "#fbbf24";
+        el.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <strong>${u.namaMapel}</strong>
+            <span class="badge ${u.sudahSelesai ? "ok" : ""}">${u.sudahSelesai ? "Terkirim" : "Siap Dikerjakan"}</span>
+          </div>
+          <div style="font-size:13px;color:var(--muted);margin:10px 0 14px;">
+            Kode: ${u.kodeUjian}<br>
+            Tanggal: ${u.tanggal} | Jam: ${u.jamMulai}<br>
+            Durasi: ${u.durasi} menit
+          </div>
+          ${u.sudahSelesai ? "" : `<button type="button" onclick="mulaiUjianByIndex(${idx})">Kerjakan Mapel</button>`}
+        `;
+        box.appendChild(el);
+      });
+    }
+
+    function mulaiDariDropdown() {
+      const idx = Number(document.getElementById("mapelSelect").value);
+      const jadwal = jadwalCache[idx];
+      if (!jadwal) return alert("Pilih mata pelajaran terlebih dahulu.");
+      if (jadwal.sudahSelesai) return alert("Mata pelajaran ini sudah Anda kirimkan.");
+      mulaiUjian(jadwal);
     }
 
     function mulaiUjianByIndex(idx) {
@@ -340,4 +493,39 @@
       } catch {}
     }
 
-    function prevSoal() { if (currentIdx >
+    function prevSoal() { if (currentIdx > 0) { currentIdx--; renderSoal(); } }
+    function nextSoal() { if (currentIdx < soalList.length - 1) { currentIdx++; renderSoal(); } }
+
+    function konfirmasiSubmit() {
+      const terjawab = Object.keys(jawaban).length;
+      if (!confirm(`Kumpulkan jawaban sekarang? Terjawab ${terjawab} dari ${soalList.length} soal.`)) return;
+      submitUjian();
+    }
+
+    async function submitUjian() {
+      clearInterval(timerInterval);
+      try {
+        const data = await apiPost({
+          action: "submitUjian",
+          nisn: siswa.nisn,
+          nama: siswa.nama,
+          kelas: siswa.kelas,
+          kodeUjian: ujianAktif.kodeUjian,
+          kodeMapel: ujianAktif.kodeMapel,
+          namaMapel: ujianAktif.namaMapel,
+          jawaban
+        });
+        if (!data.success) return alert(data.message || "Gagal mengumpulkan ujian.");
+        showView("resultView");
+      } catch (err) {
+        alert("Gagal submit: " + err.message);
+      }
+    }
+
+    async function kembaliDashboard() {
+      ujianAktif = null;
+      await loadDashboard();
+    }
+  </script>
+</body>
+</html>
