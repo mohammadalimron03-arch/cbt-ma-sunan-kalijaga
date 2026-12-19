@@ -219,7 +219,7 @@
               Tanggal: ${u.tanggal} | Jam: ${u.jamMulai}<br>
               Durasi: ${u.durasi} menit
             </div>
-            ${u.sudahSelesai ? "" : `<button type="button" onclick="mulaiUjianByIndex(${idx})">Mulai Ujian</button>`}
+            ${u.sudahSelesai ? "" : `<button type="button" onclick="mulaiUjianByIndex(\${idx})">Mulai Ujian</button>`}
           `;
           box.appendChild(el);
         });
@@ -340,44 +340,4 @@
       } catch {}
     }
 
-    function prevSoal() { if (currentIdx > 0) { currentIdx--; renderSoal(); } }
-    function nextSoal() { if (currentIdx < soalList.length - 1) { currentIdx++; renderSoal(); } }
-
-    function konfirmasiSubmit() {
-      const terjawab = Object.keys(jawaban).length;
-      if (!confirm(`Kumpulkan ujian sekarang? Terjawab ${terjawab} dari ${soalList.length} soal.`)) return;
-      submitUjian();
-    }
-
-    async function submitUjian() {
-      clearInterval(timerInterval);
-      try {
-        const data = await apiPost({
-          action: "submitUjian",
-          nisn: siswa.nisn,
-          nama: siswa.nama,
-          kelas: siswa.kelas,
-          kodeUjian: ujianAktif.kodeUjian,
-          kodeMapel: ujianAktif.kodeMapel,
-          namaMapel: ujianAktif.namaMapel,
-          jawaban
-        });
-        if (!data.success) return alert(data.message || "Gagal mengumpulkan ujian.");
-
-        const h = data.hasil || {};
-        document.getElementById("resultSummary").innerHTML = ujianAktif.tampilNilai
-          ? `Benar: <strong>${h.benar ?? 0}</strong> | Salah: <strong>${h.salah ?? 0}</strong> | Nilai Akhir: <strong>${h.nilaiAkhir ?? 0}</strong>`
-          : "Jawaban Anda sudah tersimpan. Nilai akan diumumkan oleh panitia.";
-        showView("resultView");
-      } catch (err) {
-        alert("Gagal submit: " + err.message);
-      }
-    }
-
-    async function kembaliDashboard() {
-      ujianAktif = null;
-      await loadDashboard();
-    }
-  </script>
-</body>
-</html>
+    function prevSoal() { if (currentIdx >
