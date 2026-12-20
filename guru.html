@@ -60,7 +60,7 @@
     code { background: #f1f5f9; padding: 2px 5px; border-radius: 4px; }
     .vault-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; margin: 10px 0 14px; }
     .vault-box { border: 1px solid var(--border); border-radius: 10px; padding: 12px; background: #f8fafc; }
-    .vault-box h5 { margin: 0 0 6px; color: var(--primary); font-size: 14px; }
+    .vault-box h5 { margin: 0 0 8px; color: var(--primary); font-size: 14px; display: flex; justify-content: space-between; align-items: center; }
     #loading { position: fixed; inset: 0; background: rgba(15,23,42,.45); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 600; z-index: 99; }
   </style>
 </head>
@@ -178,7 +178,6 @@
         </table>
       </div>
 
-      <!-- UPLOAD & PENYIMPANAN TERPISAH KELAS 1, KELAS 2, KELAS 3 -->
       <div id="tab-soal" class="card hidden">
         <h3 style="margin-top:0;">Penyimpanan &amp; Upload Soal per Mapel (Kelas 1, Kelas 2, Kelas 3)</h3>
 
@@ -204,34 +203,42 @@
           <div>
             <label>Status Target Upload</label>
             <div id="qTargetInfo" style="padding:9px 12px;border-radius:8px;background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;font-weight:700;font-size:13px;">
-              Kelas 1 • Belum pilih mapel
+              Kelas 1 (X) • Belum pilih mapel
             </div>
           </div>
         </div>
 
-        <!-- Ringkasan 3 Tempat Penyimpanan Terpisah -->
         <div class="vault-grid">
           <div class="vault-box">
-            <h5>Penyimpanan Kelas 1 (X)</h5>
+            <h5>
+              <span>Penyimpanan Kelas 1 (X)</span>
+              <button type="button" class="secondary" style="font-size:11px;padding:3px 8px;" onclick="kosongkanTingkat('KELAS_1')">Kosongkan</button>
+            </h5>
             <div id="vaultList-KELAS_1" class="row-actions" style="gap:6px;">
               <span class="hint" style="margin:0;">Belum ada soal.</span>
             </div>
           </div>
           <div class="vault-box">
-            <h5>Penyimpanan Kelas 2 (XI)</h5>
+            <h5>
+              <span>Penyimpanan Kelas 2 (XI)</span>
+              <button type="button" class="secondary" style="font-size:11px;padding:3px 8px;" onclick="kosongkanTingkat('KELAS_2')">Kosongkan</button>
+            </h5>
             <div id="vaultList-KELAS_2" class="row-actions" style="gap:6px;">
               <span class="hint" style="margin:0;">Belum ada soal.</span>
             </div>
           </div>
           <div class="vault-box">
-            <h5>Penyimpanan Kelas 3 (XII)</h5>
+            <h5>
+              <span>Penyimpanan Kelas 3 (XII)</span>
+              <button type="button" class="secondary" style="font-size:11px;padding:3px 8px;" onclick="kosongkanTingkat('KELAS_3')">Kosongkan</button>
+            </h5>
             <div id="vaultList-KELAS_3" class="row-actions" style="gap:6px;">
               <span class="hint" style="margin:0;">Belum ada soal.</span>
             </div>
           </div>
         </div>
 
-        <h4 style="margin:14px 0 6px;">Upload CSV Soal ke Penyimpanan Kelas &amp; Mapel Terpilih</h4>
+        <h4 style="margin:14px 0 6px;">Upload CSV Soal (Otomatis Mengganti Soal Lama di Kelas &amp; Mapel Terpilih)</h4>
         <div class="form-grid">
           <div>
             <label for="qCsvFile">File CSV Soal</label>
@@ -245,7 +252,7 @@
         <div class="hint">Format: <code>pertanyaan,a,b,c,d,e,kunci,bobot</code> (mendukung koma <code>,</code>, titik koma <code>;</code>, atau Tab).</div>
         <div class="row-actions" style="margin-top:8px;">
           <button type="button" class="secondary" onclick="previewSoalCsv()">Cek / Pratinjau CSV</button>
-          <button type="button" onclick="uploadSoalMassal()">Simpan &amp; Upload ke Kelas Terpilih</button>
+          <button type="button" onclick="uploadSoalMassal()">Ganti &amp; Upload Soal Baru</button>
           <button type="button" class="secondary" onclick="bersihkanCsvSoal()">Bersihkan CSV</button>
         </div>
 
@@ -294,7 +301,6 @@
         </div>
 
         <hr style="margin:20px 0;border:none;border-top:1px solid var(--border);" />
-        <!-- PILIHAN LIHAT SEMUA SOAL KELAS 1 - KELAS 3 -->
         <div class="row-actions" style="justify-content:space-between;margin-bottom:10px;background:#f8fafc;padding:12px;border-radius:10px;border:1px solid var(--border);">
           <div>
             <h4 style="margin:0 0 4px;">Lihat Semua Soal (Kelas 1 s/d Kelas 3)</h4>
@@ -320,8 +326,8 @@
           <thead>
             <tr>
               <th style="width:52px;">No</th>
-              <th style="width:125px;">Penyimpanan</th>
-              <th style="width:130px;">Mapel</th>
+              <th style="width:130px;">Penyimpanan</th>
+              <th style="width:135px;">Mapel</th>
               <th>Pertanyaan</th>
               <th style="width:80px;">Kunci</th>
               <th style="width:105px;">Status</th>
@@ -380,7 +386,7 @@
 
   <script>
     const API_URL = "https://script.google.com/macros/s/AKfycbxIbuqqAuinaFeCr0fhjuuzSaCyoMM3DsLdkIzyE78YXbiLdMNCEH4x-q3hRK3NBBfM/exec";
-    const VAULT_STORAGE_KEY = "cbt_vault_kelas_1_2_3_v1";
+    const VAULT_STORAGE_KEY = "cbt_vault_kelas_1_2_3_v2";
 
     let siswaCache = [];
     let mapelCache = [];
@@ -452,11 +458,6 @@
       try { localStorage.setItem(VAULT_STORAGE_KEY, JSON.stringify(vault)); } catch {}
     }
 
-    function getMapelLabel(kodeMapel) {
-      const m = mapelCache.find(x => String(x.Kode_Mapel || "").trim().toUpperCase() === String(kodeMapel || "").trim().toUpperCase());
-      return m ? `${m.Nama_Mapel} (${m.Kode_Mapel})` : kodeMapel;
-    }
-
     function getTargetUpload() {
       const tingkat = detectTingkatKey(document.getElementById("qTingkatTarget").value);
       const kelasDetail = document.getElementById("qKelasDetail").value.trim() || labelTingkat(tingkat);
@@ -467,14 +468,12 @@
     }
 
     function onTingkatTargetChange() {
-      const tingkat = detectTingkatKey(document.getElementById("qTingkatTarget").value);
       const selMapel = document.getElementById("qMapelTarget");
       const prevMapel = selMapel.value;
 
-      const listMapel = mapelCache.length ? mapelCache : [];
       const uniqueMapel = [];
       const seen = new Set();
-      listMapel.forEach(m => {
+      (mapelCache || []).forEach(m => {
         const k = String(m.Kode_Mapel || "").trim().toUpperCase();
         if (k && !seen.has(k)) { seen.add(k); uniqueMapel.push(m); }
       });
@@ -489,8 +488,7 @@
 
     function updateTargetInfo() {
       const { tingkat, kelasDetail, kodeMapel, namaMapel } = getTargetUpload();
-      const el = document.getElementById("qTargetInfo");
-      el.textContent = kodeMapel
+      document.getElementById("qTargetInfo").textContent = kodeMapel
         ? `${labelTingkat(tingkat)} • ${namaMapel} (${kelasDetail})`
         : `${labelTingkat(tingkat)} • Belum pilih mapel`;
     }
@@ -516,6 +514,16 @@
             </button>`;
         }).join("");
       });
+    }
+
+    function kosongkanTingkat(tKey) {
+      if (!confirm(`Kosongkan semua soal di ${labelTingkat(tKey)}?`)) return;
+      const vault = loadVault();
+      vault[tKey] = {};
+      saveVault(vault);
+      renderVaultBoxes();
+      refreshMapelFilterDropdown();
+      renderTabelSoal();
     }
 
     function bukaPenyimpanan(tingkat, kodeMapel) {
@@ -807,10 +815,6 @@
       const { items: parsed } = parseSoalItemsFromText(raw);
       if (!parsed.length) return alert("Tidak ada baris soal valid di CSV.");
 
-      const vault = loadVault();
-      vault[tingkat] = vault[tingkat] || {};
-      const existing = vault[tingkat][kodeMapel] || [];
-
       const items = parsed.map((it, idx) => ({
         ...it,
         id: `${tingkat}-${kodeMapel}-${Date.now()}-${idx + 1}`,
@@ -824,7 +828,14 @@
       }));
 
       try {
-        const batchRes = await apiPost({ action: "uploadSoalBatch", kelas: kelasDetail, kodeMapel, namaMapel, items });
+        const batchRes = await apiPost({
+          action: "uploadSoalBatch",
+          replace: true,
+          kelas: kelasDetail,
+          kodeMapel,
+          namaMapel,
+          items
+        });
         let ok = 0;
         if (batchRes && batchRes.success) ok = batchRes.inserted ?? items.length;
         else {
@@ -833,9 +844,14 @@
             if (r.success !== false) ok++;
           }
         }
-        vault[tingkat][kodeMapel] = [...existing, ...items];
+
+        // Otomatis mengganti soal lama pada penyimpanan Kelas + Mapel ini
+        const vault = loadVault();
+        vault[tingkat] = vault[tingkat] || {};
+        vault[tingkat][kodeMapel] = items;
         saveVault(vault);
-        alert(`Selesai menyimpan ${ok} soal ke ${labelTingkat(tingkat)} • ${namaMapel}.`);
+
+        alert(`Selesai mengganti soal lama dengan ${ok} soal baru di ${labelTingkat(tingkat)} • ${namaMapel}.`);
         bersihkanCsvSoal();
         renderVaultBoxes();
         refreshMapelFilterDropdown();
