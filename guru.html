@@ -5,30 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CBT Guru / Admin - MA. SUNAN KALIJAGA</title>
   <style>
-    :root {
-      --primary: #064e3b;
-      --primary-light: #047857;
-      --bg: #f1f5f9;
-      --card: #ffffff;
-      --text: #0f172a;
-      --muted: #64748b;
-      --border: #cbd5e1;
-    }
+    :root { --primary: #064e3b; --primary-light: #047857; --bg: #f1f5f9; --card: #ffffff; --text: #0f172a; --muted: #64748b; --border: #cbd5e1; }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
     body { margin: 0; background: var(--bg); color: var(--text); }
-    header {
-      background: linear-gradient(90deg, #022c22, #064e3b);
-      color: #fff;
-      padding: 12px 20px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      position: sticky;
-      top: 0;
-      z-index: 20;
-    }
+    header { background: linear-gradient(90deg, #022c22, #064e3b); color: #fff; padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; position: sticky; top: 0; z-index: 20; }
     .brand { display: flex; align-items: center; gap: 10px; }
     .brand img { width: 42px; height: 42px; object-fit: cover; object-position: top; border-radius: 8px; border: 1px solid rgba(251,191,36,.7); }
     .container { max-width: 1220px; margin: 20px auto 44px; padding: 0 16px; }
@@ -37,7 +17,7 @@
     .banner-login { width: 100%; max-height: 210px; object-fit: cover; object-position: top; border-radius: 10px; border: 1px solid var(--border); margin-bottom: 14px; }
     label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px; }
     input, select, textarea { width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border); font-size: 14px; background: #fff; color: var(--text); }
-    button { background: var(--primary-light); color: #fff; border: none; font-weight: 600; cursor: pointer; padding: 9px 14px; border-radius: 8px; font-size: 13px; }
+    button { background: var(--primary-light); color: #fff; border: none; font-weight: 600; cursor: pointer; padding: 8px 13px; border-radius: 8px; font-size: 13px; }
     button:hover { background: var(--primary); }
     button.secondary { background: #e2e8f0; color: var(--text); }
     button.danger { background: #dc2626; }
@@ -100,9 +80,8 @@
       <div class="tabs">
         <button type="button" class="tab-btn active" onclick="switchTab('beranda', this)">Beranda</button>
         <button type="button" class="tab-btn" onclick="switchTab('siswa', this)">Siswa per Kelas</button>
-        <button type="button" class="tab-btn" onclick="switchTab('mapel', this)">Mapel</button>
+        <button type="button" class="tab-btn" onclick="switchTab('mapel', this)">Mapel (POST / TIDAK)</button>
         <button type="button" class="tab-btn" onclick="switchTab('soal', this)">Upload &amp; Atur Soal</button>
-        <button type="button" class="tab-btn" onclick="switchTab('jadwal', this)">Jadwal</button>
         <button type="button" class="tab-btn" onclick="switchTab('nilai', this)">Rekap Nilai</button>
       </div>
 
@@ -114,7 +93,7 @@
         <div class="stats">
           <div class="stat"><div>Total Siswa</div><div class="num" id="stSiswa">0</div></div>
           <div class="stat"><div>Total Mapel</div><div class="num" id="stMapel">0</div></div>
-          <div class="stat"><div>Ujian Aktif</div><div class="num" id="stJadwal">0</div></div>
+          <div class="stat"><div>Mapel Di-POST</div><div class="num" id="stPost">0</div></div>
           <div class="stat"><div>Total Soal</div><div class="num" id="stSoal">0</div></div>
         </div>
       </div>
@@ -139,19 +118,14 @@
           <div><label>File CSV Siswa</label><input id="sCsvFile" type="file" accept=".csv,text/csv" onchange="handleSiswaCsvFile(this)" /></div>
         </div>
         <textarea id="sCsvText" rows="4" placeholder="NISN,Nama,Kelas,Status&#10;0081111111,Ahmad Fauzi,X IPA 1,Aktif"></textarea>
-        <div class="row-actions" style="margin-top:8px;">
-          <button type="button" onclick="uploadSiswaMassal()">Upload Data Siswa</button>
-        </div>
+        <div class="row-actions" style="margin-top:8px;"><button type="button" onclick="uploadSiswaMassal()">Upload Data Siswa</button></div>
 
         <hr style="margin:18px 0;border:none;border-top:1px solid var(--border);" />
         <div class="row-actions" style="justify-content:space-between;margin-bottom:10px;">
           <h4 style="margin:0;">Daftar Siswa per Kelas</h4>
-          <div class="row-actions">
-            <select id="filterKelasSiswa" onchange="renderTabelSiswa()" style="width:auto;min-width:170px;">
-              <option value="">Semua Kelas</option>
-            </select>
-            <button type="button" class="secondary" onclick="loadDashboard()">Refresh</button>
-          </div>
+          <select id="filterKelasSiswa" onchange="renderTabelSiswa()" style="width:auto;min-width:170px;">
+            <option value="">Semua Kelas</option>
+          </select>
         </div>
         <table>
           <thead><tr><th>NISN</th><th>Nama</th><th>Kelas</th><th>Status</th></tr></thead>
@@ -160,12 +134,17 @@
       </div>
 
       <div id="tab-mapel" class="card hidden">
-        <h3 style="margin-top:0;">Tambah Mapel</h3>
+        <h3 style="margin-top:0;">Tambah Mapel &amp; Atur POST / TIDAK</h3>
         <div class="form-grid">
           <div><label>Kode Mapel</label><input id="mKode" placeholder="FQH10" /></div>
           <div><label>Nama Mapel</label><input id="mNama" placeholder="Fiqih" /></div>
           <div><label>Guru Pengampu</label><input id="mGuru" placeholder="Ust. Ahmad" /></div>
           <div><label>Kelas</label><input id="mKelas" list="listKelasOpt" placeholder="X IPA 1" /></div>
+          <div><label>Durasi (menit)</label><input id="mDurasi" type="number" value="60" min="1" /></div>
+          <div>
+            <label>Status Awal</label>
+            <select id="mPost"><option value="POST">POST (Bisa Dikerjakan)</option><option value="TIDAK">TIDAK (Terkunci)</option></select>
+          </div>
         </div>
         <div class="row-actions">
           <button type="button" onclick="tambahMapel()">Simpan Mapel</button>
@@ -173,7 +152,7 @@
         </div>
         <hr style="margin:18px 0;border:none;border-top:1px solid var(--border);" />
         <table>
-          <thead><tr><th>Kode</th><th>Nama</th><th>Guru</th><th>Kelas</th><th>Aksi</th></tr></thead>
+          <thead><tr><th>Kode</th><th>Nama Mapel</th><th>Guru</th><th>Kelas</th><th>Durasi</th><th>Status</th><th>Aksi Siswa</th><th>Hapus</th></tr></thead>
           <tbody id="tblMapel"></tbody>
         </table>
       </div>
@@ -183,7 +162,7 @@
 
         <div class="form-grid" style="background:#f8fafc;border:1px solid var(--border);padding:12px;border-radius:10px;">
           <div>
-            <label for="qTingkatTarget">1. Tempat Penyimpanan Kelas (Target Upload)</label>
+            <label for="qTingkatTarget">1. Penyimpanan Kelas</label>
             <select id="qTingkatTarget" onchange="onTingkatTargetChange()">
               <option value="KELAS_1">Kelas 1 (X)</option>
               <option value="KELAS_2">Kelas 2 (XI)</option>
@@ -192,102 +171,58 @@
           </div>
           <div>
             <label for="qKelasDetail">2. Rombel / Kelas (Opsional)</label>
-            <input id="qKelasDetail" list="listKelasOpt" placeholder="Contoh: X IPA 1 / XI / XII" onchange="updateTargetInfo()" />
+            <input id="qKelasDetail" list="listKelasOpt" placeholder="Contoh: X IPA 1" onchange="updateTargetInfo()" />
           </div>
           <div>
-            <label for="qMapelTarget">3. Mapel Target Upload</label>
-            <select id="qMapelTarget" onchange="updateTargetInfo()">
-              <option value="">-- Pilih Mapel --</option>
-            </select>
+            <label for="qMapelTarget">3. Mapel Target</label>
+            <select id="qMapelTarget" onchange="updateTargetInfo()"><option value="">-- Pilih Mapel --</option></select>
           </div>
           <div>
             <label>Status Target Upload</label>
-            <div id="qTargetInfo" style="padding:9px 12px;border-radius:8px;background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;font-weight:700;font-size:13px;">
-              Kelas 1 (X) • Belum pilih mapel
-            </div>
+            <div id="qTargetInfo" style="padding:9px 12px;border-radius:8px;background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;font-weight:700;font-size:13px;">Kelas 1 (X) • Belum pilih mapel</div>
           </div>
         </div>
 
         <div class="vault-grid">
           <div class="vault-box">
-            <h5>
-              <span>Penyimpanan Kelas 1 (X)</span>
-              <button type="button" class="secondary" style="font-size:11px;padding:3px 8px;" onclick="kosongkanTingkat('KELAS_1')">Kosongkan</button>
-            </h5>
-            <div id="vaultList-KELAS_1" class="row-actions" style="gap:6px;">
-              <span class="hint" style="margin:0;">Belum ada soal.</span>
-            </div>
+            <h5><span>Penyimpanan Kelas 1 (X)</span><button type="button" class="secondary" style="font-size:11px;padding:3px 8px;" onclick="kosongkanTingkat('KELAS_1')">Kosongkan</button></h5>
+            <div id="vaultList-KELAS_1" class="row-actions" style="gap:6px;"></div>
           </div>
           <div class="vault-box">
-            <h5>
-              <span>Penyimpanan Kelas 2 (XI)</span>
-              <button type="button" class="secondary" style="font-size:11px;padding:3px 8px;" onclick="kosongkanTingkat('KELAS_2')">Kosongkan</button>
-            </h5>
-            <div id="vaultList-KELAS_2" class="row-actions" style="gap:6px;">
-              <span class="hint" style="margin:0;">Belum ada soal.</span>
-            </div>
+            <h5><span>Penyimpanan Kelas 2 (XI)</span><button type="button" class="secondary" style="font-size:11px;padding:3px 8px;" onclick="kosongkanTingkat('KELAS_2')">Kosongkan</button></h5>
+            <div id="vaultList-KELAS_2" class="row-actions" style="gap:6px;"></div>
           </div>
           <div class="vault-box">
-            <h5>
-              <span>Penyimpanan Kelas 3 (XII)</span>
-              <button type="button" class="secondary" style="font-size:11px;padding:3px 8px;" onclick="kosongkanTingkat('KELAS_3')">Kosongkan</button>
-            </h5>
-            <div id="vaultList-KELAS_3" class="row-actions" style="gap:6px;">
-              <span class="hint" style="margin:0;">Belum ada soal.</span>
-            </div>
+            <h5><span>Penyimpanan Kelas 3 (XII)</span><button type="button" class="secondary" style="font-size:11px;padding:3px 8px;" onclick="kosongkanTingkat('KELAS_3')">Kosongkan</button></h5>
+            <div id="vaultList-KELAS_3" class="row-actions" style="gap:6px;"></div>
           </div>
         </div>
 
-        <h4 style="margin:14px 0 6px;">Upload CSV Soal (Otomatis Mengganti Soal Lama di Kelas &amp; Mapel Terpilih)</h4>
+        <h4 style="margin:14px 0 6px;">Upload CSV Soal (Otomatis Mengganti Soal Lama)</h4>
         <div class="form-grid">
-          <div>
-            <label for="qCsvFile">File CSV Soal</label>
-            <input id="qCsvFile" type="file" accept=".csv,text/csv" onchange="handleSoalCsvFile(this)" />
-          </div>
-          <div style="display:flex;align-items:flex-end;gap:8px;flex-wrap:wrap;">
-            <button type="button" class="secondary" onclick="downloadTemplateSoalCsv()">Unduh Template CSV</button>
-          </div>
+          <div><label for="qCsvFile">File CSV Soal</label><input id="qCsvFile" type="file" accept=".csv,text/csv" onchange="handleSoalCsvFile(this)" /></div>
+          <div style="display:flex;align-items:flex-end;"><button type="button" class="secondary" onclick="downloadTemplateSoalCsv()">Unduh Template CSV</button></div>
         </div>
         <textarea id="qCsvText" rows="5" placeholder="pertanyaan,a,b,c,d,e,kunci,bobot&#10;Rukun Islam ada berapa?,3,4,5,6,7,C,10"></textarea>
-        <div class="hint">Format: <code>pertanyaan,a,b,c,d,e,kunci,bobot</code> (mendukung koma <code>,</code>, titik koma <code>;</code>, atau Tab).</div>
         <div class="row-actions" style="margin-top:8px;">
-          <button type="button" class="secondary" onclick="previewSoalCsv()">Cek / Pratinjau CSV</button>
+          <button type="button" class="secondary" onclick="previewSoalCsv()">Pratinjau CSV</button>
           <button type="button" onclick="uploadSoalMassal()">Ganti &amp; Upload Soal Baru</button>
-          <button type="button" class="secondary" onclick="bersihkanCsvSoal()">Bersihkan CSV</button>
+          <button type="button" class="secondary" onclick="bersihkanCsvSoal()">Bersihkan</button>
         </div>
 
         <div id="qPreviewWrap" class="hidden" style="margin-top:12px;overflow-x:auto;border:1px solid var(--border);border-radius:8px;padding:10px;background:#f8fafc;">
           <div id="qPreviewInfo" style="font-size:12px;font-weight:700;color:var(--primary);margin-bottom:6px;"></div>
-          <table>
-            <thead>
-              <tr>
-                <th>No</th><th>Pertanyaan</th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>Kunci</th><th>Bobot</th>
-              </tr>
-            </thead>
-            <tbody id="tblPreviewSoal"></tbody>
-          </table>
+          <table><thead><tr><th>No</th><th>Pertanyaan</th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>Kunci</th><th>Bobot</th></tr></thead><tbody id="tblPreviewSoal"></tbody></table>
         </div>
 
         <hr style="margin:18px 0;border:none;border-top:1px solid var(--border);" />
-        <h4 style="margin:0 0 8px;">Tambah 1 Soal Manual ke Kelas &amp; Mapel Terpilih</h4>
+        <h4 style="margin:0 0 8px;">Tambah 1 Soal Manual</h4>
         <div class="form-grid">
-          <div>
-            <label for="qKunci">Kunci (A-E)</label>
-            <select id="qKunci"><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option></select>
-          </div>
-          <div>
-            <label for="qBobot">Bobot</label>
-            <input id="qBobot" type="number" value="10" min="1" />
-          </div>
-          <div>
-            <label for="qStatusAwal">Status Soal</label>
-            <select id="qStatusAwal"><option value="Kerjakan">Kerjakan (Aktif)</option><option value="Tidak">Tidak (Nonaktif)</option></select>
-          </div>
+          <div><label>Kunci</label><select id="qKunci"><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option></select></div>
+          <div><label>Bobot</label><input id="qBobot" type="number" value="10" min="1" /></div>
+          <div><label>Status Soal</label><select id="qStatusAwal"><option value="Kerjakan">Kerjakan</option><option value="Tidak">Tidak</option></select></div>
         </div>
-        <div style="margin-bottom:10px;">
-          <label for="qTeks">Pertanyaan</label>
-          <textarea id="qTeks" rows="3" placeholder="Tulis pertanyaan soal..."></textarea>
-        </div>
+        <div style="margin-bottom:10px;"><label>Pertanyaan</label><textarea id="qTeks" rows="3"></textarea></div>
         <div class="form-grid">
           <div><label>Opsi A</label><input id="qA" /></div>
           <div><label>Opsi B</label><input id="qB" /></div>
@@ -295,67 +230,30 @@
           <div><label>Opsi D</label><input id="qD" /></div>
           <div><label>Opsi E</label><input id="qE" /></div>
         </div>
-        <div class="row-actions">
-          <button type="button" onclick="tambahSoal()">Simpan 1 Soal</button>
-          <button type="button" class="secondary" onclick="resetFormSoal()">Bersihkan Form</button>
-        </div>
+        <div class="row-actions"><button type="button" onclick="tambahSoal()">Simpan 1 Soal</button></div>
 
         <hr style="margin:20px 0;border:none;border-top:1px solid var(--border);" />
         <div class="row-actions" style="justify-content:space-between;margin-bottom:10px;background:#f8fafc;padding:12px;border-radius:10px;border:1px solid var(--border);">
           <div>
-            <h4 style="margin:0 0 4px;">Lihat Semua Soal (Kelas 1 s/d Kelas 3)</h4>
-            <div id="viewSoalSummary" class="hint" style="margin:0;">Menampilkan semua penyimpanan.</div>
+            <h4 style="margin:0 0 4px;">Lihat Semua Soal (Kelas 1 - 3)</h4>
+            <div id="viewSoalSummary" class="hint" style="margin:0;"></div>
           </div>
           <div class="row-actions">
-            <select id="viewTingkatFilter" onchange="onViewFilterChange()" style="width:auto;min-width:190px;">
+            <select id="viewTingkatFilter" onchange="onViewFilterChange()" style="width:auto;min-width:185px;">
               <option value="ALL">Semua Kelas (Kelas 1 - 3)</option>
               <option value="KELAS_1">Kelas 1 (X)</option>
               <option value="KELAS_2">Kelas 2 (XI)</option>
               <option value="KELAS_3">Kelas 3 (XII)</option>
             </select>
-            <select id="viewMapelFilter" onchange="renderTabelSoal()" style="width:auto;min-width:190px;">
+            <select id="viewMapelFilter" onchange="renderTabelSoal()" style="width:auto;min-width:185px;">
               <option value="">Semua Mapel</option>
             </select>
-            <button type="button" class="secondary" onclick="setSemuaSoalStatus('Kerjakan')">Semua Tampilan: Kerjakan</button>
-            <button type="button" class="secondary" onclick="setSemuaSoalStatus('Tidak')">Semua Tampilan: Tidak</button>
             <button type="button" class="secondary" onclick="sinkronSoalBackend()">Sinkron Server</button>
           </div>
         </div>
-
         <table>
-          <thead>
-            <tr>
-              <th style="width:52px;">No</th>
-              <th style="width:130px;">Penyimpanan</th>
-              <th style="width:135px;">Mapel</th>
-              <th>Pertanyaan</th>
-              <th style="width:80px;">Kunci</th>
-              <th style="width:105px;">Status</th>
-              <th style="width:185px;">Aksi Siswa</th>
-            </tr>
-          </thead>
+          <thead><tr><th>No</th><th>Penyimpanan</th><th>Mapel</th><th>Pertanyaan</th><th>Kunci</th><th>Status</th><th>Aksi Soal</th></tr></thead>
           <tbody id="tblSoal"></tbody>
-        </table>
-      </div>
-
-      <div id="tab-jadwal" class="card hidden">
-        <h3 style="margin-top:0;">Buat Jadwal Ujian</h3>
-        <div class="form-grid">
-          <div><label>Kode Ujian</label><input id="jKode" placeholder="UJ-FQH-X" /></div>
-          <div><label>Kode Mapel</label><input id="jMapel" placeholder="FQH10" /></div>
-          <div><label>Kelas</label><input id="jKelas" list="listKelasOpt" placeholder="X IPA 1" /></div>
-          <div><label>Tanggal</label><input id="jTgl" type="date" /></div>
-          <div><label>Jam Mulai</label><input id="jJam" placeholder="07:30" /></div>
-          <div><label>Durasi (menit)</label><input id="jDurasi" type="number" value="60" min="1" /></div>
-        </div>
-        <div class="row-actions">
-          <button type="button" onclick="simpanJadwal()">Simpan Jadwal</button>
-          <button type="button" class="secondary" onclick="resetFormJadwal()">Bersihkan</button>
-        </div>
-        <hr style="margin:18px 0;border:none;border-top:1px solid var(--border);" />
-        <table>
-          <thead><tr><th>Kode</th><th>Mapel</th><th>Kelas</th><th>Tanggal</th><th>Status</th><th>Aksi</th></tr></thead>
-          <tbody id="tblJadwal"></tbody>
         </table>
       </div>
 
@@ -363,15 +261,10 @@
         <div class="row-actions" style="justify-content:space-between;margin-bottom:12px;">
           <h3 style="margin:0;">Rekap Nilai per Kelas &amp; per Mapel</h3>
           <div class="row-actions">
-            <select id="filterKelasNilai" onchange="renderTabelNilai()" style="width:auto;min-width:155px;">
-              <option value="">Semua Kelas</option>
-            </select>
-            <select id="filterMapelNilai" onchange="renderTabelNilai()" style="width:auto;min-width:175px;">
-              <option value="">Semua Mapel</option>
-            </select>
-            <button type="button" class="secondary" onclick="loadNilai()">Refresh</button>
-            <button type="button" onclick="downloadNilaiCsv()">Download CSV</button>
-            <button type="button" class="warn" onclick="downloadNilaiExcel()">Download Excel</button>
+            <select id="filterKelasNilai" onchange="renderTabelNilai()" style="width:auto;min-width:155px;"><option value="">Semua Kelas</option></select>
+            <select id="filterMapelNilai" onchange="renderTabelNilai()" style="width:auto;min-width:175px;"><option value="">Semua Mapel</option></select>
+            <button type="button" onclick="downloadNilaiCsv()">CSV</button>
+            <button type="button" class="warn" onclick="downloadNilaiExcel()">Excel</button>
           </div>
         </div>
         <table>
@@ -388,142 +281,75 @@
     const API_URL = "https://script.google.com/macros/s/AKfycbxIbuqqAuinaFeCr0fhjuuzSaCyoMM3DsLdkIzyE78YXbiLdMNCEH4x-q3hRK3NBBfM/exec";
     const VAULT_STORAGE_KEY = "cbt_vault_kelas_1_2_3_v2";
 
-    let siswaCache = [];
-    let mapelCache = [];
-    let jadwalCache = [];
-    let nilaiCache = [];
-    let soalTampilCache = [];
+    let siswaCache = [], mapelCache = [], nilaiCache = [], soalTampilCache = [];
 
-    function esc(v) {
-      return String(v ?? "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;");
-    }
-
-    function setLoading(show) {
-      document.getElementById("loading").classList.toggle("hidden", !show);
-    }
+    const esc = v => String(v ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+    const setLoading = s => document.getElementById("loading").classList.toggle("hidden", !s);
 
     async function apiPost(payload, { silent = false } = {}) {
       if (!silent) setLoading(true);
       try {
-        const res = await fetch(API_URL, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify(payload)
-        });
+        const res = await fetch(API_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) });
         const text = await res.text();
-        if (!res.ok) throw new Error(`HTTP ${res.status}: ${text.slice(0, 120) || "Gagal menghubungi server"}`);
-        try { return JSON.parse(text); }
-        catch {
-          const preview = text.replace(/\s+/g, " ").slice(0, 120);
-          throw new Error(`Respons server bukan JSON (${preview || "kosong"}).`);
-        }
-      } finally {
-        if (!silent) setLoading(false);
-      }
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return JSON.parse(text);
+      } finally { if (!silent) setLoading(false); }
     }
 
-    function detectTingkatKey(kelasOrTingkat) {
-      const s = String(kelasOrTingkat || "").trim().toUpperCase();
-      if (s === "KELAS_1" || s === "1" || /^X(\s|$|-|_)/.test(s) || s.includes("KELAS 1")) return "KELAS_1";
+    function detectTingkatKey(v) {
+      const s = String(v || "").trim().toUpperCase();
       if (s === "KELAS_2" || s === "2" || /^XI(\s|$|-|_)/.test(s) || s.includes("KELAS 2")) return "KELAS_2";
       if (s === "KELAS_3" || s === "3" || /^XII(\s|$|-|_)/.test(s) || s.includes("KELAS 3")) return "KELAS_3";
       return "KELAS_1";
     }
-
-    function labelTingkat(key) {
-      if (key === "KELAS_2") return "Kelas 2 (XI)";
-      if (key === "KELAS_3") return "Kelas 3 (XII)";
-      return "Kelas 1 (X)";
-    }
+    const labelTingkat = k => k === "KELAS_2" ? "Kelas 2 (XI)" : k === "KELAS_3" ? "Kelas 3 (XII)" : "Kelas 1 (X)";
 
     function loadVault() {
       try {
-        const parsed = JSON.parse(localStorage.getItem(VAULT_STORAGE_KEY) || "{}");
-        return {
-          KELAS_1: parsed.KELAS_1 || {},
-          KELAS_2: parsed.KELAS_2 || {},
-          KELAS_3: parsed.KELAS_3 || {}
-        };
-      } catch {
-        return { KELAS_1: {}, KELAS_2: {}, KELAS_3: {} };
-      }
+        const p = JSON.parse(localStorage.getItem(VAULT_STORAGE_KEY) || "{}");
+        return { KELAS_1: p.KELAS_1 || {}, KELAS_2: p.KELAS_2 || {}, KELAS_3: p.KELAS_3 || {} };
+      } catch { return { KELAS_1: {}, KELAS_2: {}, KELAS_3: {} }; }
     }
-
-    function saveVault(vault) {
-      try { localStorage.setItem(VAULT_STORAGE_KEY, JSON.stringify(vault)); } catch {}
-    }
+    const saveVault = v => { try { localStorage.setItem(VAULT_STORAGE_KEY, JSON.stringify(v)); } catch {} };
 
     function getTargetUpload() {
       const tingkat = detectTingkatKey(document.getElementById("qTingkatTarget").value);
       const kelasDetail = document.getElementById("qKelasDetail").value.trim() || labelTingkat(tingkat);
       const kodeMapel = document.getElementById("qMapelTarget").value.trim();
-      const mapelObj = mapelCache.find(m => String(m.Kode_Mapel || "").trim() === kodeMapel);
-      const namaMapel = mapelObj ? mapelObj.Nama_Mapel : kodeMapel;
-      return { tingkat, kelasDetail, kodeMapel, namaMapel };
+      const m = mapelCache.find(x => String(x.Kode_Mapel || "").trim() === kodeMapel);
+      return { tingkat, kelasDetail, kodeMapel, namaMapel: m ? m.Nama_Mapel : kodeMapel };
     }
 
     function onTingkatTargetChange() {
-      const selMapel = document.getElementById("qMapelTarget");
-      const prevMapel = selMapel.value;
-
-      const uniqueMapel = [];
-      const seen = new Set();
-      (mapelCache || []).forEach(m => {
-        const k = String(m.Kode_Mapel || "").trim().toUpperCase();
-        if (k && !seen.has(k)) { seen.add(k); uniqueMapel.push(m); }
-      });
-
-      selMapel.innerHTML = `<option value="">-- Pilih Mapel --</option>` + uniqueMapel.map(m =>
-        `<option value="${esc(m.Kode_Mapel)}">${esc(m.Nama_Mapel)} (${esc(m.Kode_Mapel)})</option>`
-      ).join("");
-
-      if (uniqueMapel.some(m => String(m.Kode_Mapel) === prevMapel)) selMapel.value = prevMapel;
+      const sel = document.getElementById("qMapelTarget");
+      const prev = sel.value;
+      const seen = new Set(), uniq = [];
+      mapelCache.forEach(m => { const k = String(m.Kode_Mapel || "").trim().toUpperCase(); if (k && !seen.has(k)) { seen.add(k); uniq.push(m); } });
+      sel.innerHTML = `<option value="">-- Pilih Mapel --</option>` + uniq.map(m => `<option value="${esc(m.Kode_Mapel)}">${esc(m.Nama_Mapel)} (${esc(m.Kode_Mapel)})</option>`).join("");
+      if (uniq.some(m => String(m.Kode_Mapel) === prev)) sel.value = prev;
       updateTargetInfo();
     }
 
     function updateTargetInfo() {
       const { tingkat, kelasDetail, kodeMapel, namaMapel } = getTargetUpload();
-      document.getElementById("qTargetInfo").textContent = kodeMapel
-        ? `${labelTingkat(tingkat)} • ${namaMapel} (${kelasDetail})`
-        : `${labelTingkat(tingkat)} • Belum pilih mapel`;
+      document.getElementById("qTargetInfo").textContent = kodeMapel ? `${labelTingkat(tingkat)} • ${namaMapel} (${kelasDetail})` : `${labelTingkat(tingkat)} • Belum pilih mapel`;
     }
 
     function renderVaultBoxes() {
       const vault = loadVault();
       ["KELAS_1", "KELAS_2", "KELAS_3"].forEach(tKey => {
         const wrap = document.getElementById("vaultList-" + tKey);
-        if (!wrap) return;
-        const mapelObj = vault[tKey] || {};
-        const entries = Object.entries(mapelObj).filter(([, list]) => Array.isArray(list) && list.length > 0);
-        if (!entries.length) {
-          wrap.innerHTML = `<span class="hint" style="margin:0;">Belum ada soal tersimpan.</span>`;
-          return;
-        }
-        wrap.innerHTML = entries.map(([kode, list]) => {
-          const aktif = list.filter(s => s.status !== "Tidak").length;
-          const nama = list[0]?.namaMapel || kode;
-          return `
-            <button type="button" class="secondary" style="font-size:12px;padding:6px 10px;"
-              onclick="bukaPenyimpanan('${tKey}', '${esc(kode)}')">
-              ${esc(nama)} (${aktif}/${list.length})
-            </button>`;
-        }).join("");
+        const entries = Object.entries(vault[tKey] || {}).filter(([, list]) => Array.isArray(list) && list.length);
+        wrap.innerHTML = entries.length
+          ? entries.map(([kode, list]) => `<button type="button" class="secondary" style="font-size:12px;padding:6px 10px;" onclick="bukaPenyimpanan('${tKey}','${esc(kode)}')">${esc(list[0]?.namaMapel || kode)} (${list.length})</button>`).join("")
+          : `<span class="hint" style="margin:0;">Belum ada soal tersimpan.</span>`;
       });
     }
 
     function kosongkanTingkat(tKey) {
-      if (!confirm(`Kosongkan semua soal di ${labelTingkat(tKey)}?`)) return;
-      const vault = loadVault();
-      vault[tKey] = {};
-      saveVault(vault);
-      renderVaultBoxes();
-      refreshMapelFilterDropdown();
-      renderTabelSoal();
+      if (!confirm(`Kosongkan soal di ${labelTingkat(tKey)}?`)) return;
+      const vault = loadVault(); vault[tKey] = {}; saveVault(vault);
+      renderVaultBoxes(); refreshMapelFilterDropdown(); renderTabelSoal();
     }
 
     function bukaPenyimpanan(tingkat, kodeMapel) {
@@ -531,7 +357,6 @@
       onTingkatTargetChange();
       document.getElementById("qMapelTarget").value = kodeMapel;
       updateTargetInfo();
-
       document.getElementById("viewTingkatFilter").value = tingkat;
       onViewFilterChange();
       document.getElementById("viewMapelFilter").value = kodeMapel;
@@ -543,650 +368,318 @@
       const viewTingkat = document.getElementById("viewTingkatFilter").value;
       const sel = document.getElementById("viewMapelFilter");
       const prev = sel.value;
-
-      const mapelMap = new Map();
-      const keys = viewTingkat === "ALL" ? ["KELAS_1", "KELAS_2", "KELAS_3"] : [viewTingkat];
-      keys.forEach(tKey => {
-        const bucket = vault[tKey] || {};
-        Object.entries(bucket).forEach(([kode, list]) => {
-          if (Array.isArray(list) && list.length) {
-            mapelMap.set(kode, list[0]?.namaMapel || kode);
-          }
-        });
+      const map = new Map();
+      (viewTingkat === "ALL" ? ["KELAS_1", "KELAS_2", "KELAS_3"] : [viewTingkat]).forEach(tKey => {
+        Object.entries(vault[tKey] || {}).forEach(([kode, list]) => { if (list?.length) map.set(kode, list[0]?.namaMapel || kode); });
       });
-
-      sel.innerHTML = `<option value="">Semua Mapel</option>` + Array.from(mapelMap.entries())
-        .sort((a, b) => a[1].localeCompare(b[1]))
-        .map(([kode, nama]) => `<option value="${esc(kode)}">${esc(nama)} (${esc(kode)})</option>`)
-        .join("");
-
-      if (mapelMap.has(prev)) sel.value = prev;
+      sel.innerHTML = `<option value="">Semua Mapel</option>` + Array.from(map.entries()).map(([k, n]) => `<option value="${esc(k)}">${esc(n)} (${esc(k)})</option>`).join("");
+      if (map.has(prev)) sel.value = prev;
     }
 
-    function onViewFilterChange() {
-      refreshMapelFilterDropdown();
-      renderTabelSoal();
-    }
+    function onViewFilterChange() { refreshMapelFilterDropdown(); renderTabelSoal(); }
 
     function renderTabelSoal() {
       const vault = loadVault();
-      const viewTingkat = document.getElementById("viewTingkatFilter").value;
-      const viewMapel = document.getElementById("viewMapelFilter").value.trim().toUpperCase();
-
-      const keys = viewTingkat === "ALL" ? ["KELAS_1", "KELAS_2", "KELAS_3"] : [viewTingkat];
+      const vt = document.getElementById("viewTingkatFilter").value;
+      const vm = document.getElementById("viewMapelFilter").value.trim().toUpperCase();
       const rows = [];
-
-      keys.forEach(tKey => {
-        const bucket = vault[tKey] || {};
-        Object.entries(bucket).forEach(([kode, list]) => {
-          if (viewMapel && kode.toUpperCase() !== viewMapel) return;
-          (list || []).forEach(s => {
-            rows.push({ ...s, tingkat: tKey, kodeMapel: kode });
-          });
+      (vt === "ALL" ? ["KELAS_1", "KELAS_2", "KELAS_3"] : [vt]).forEach(tKey => {
+        Object.entries(vault[tKey] || {}).forEach(([kode, list]) => {
+          if (vm && kode.toUpperCase() !== vm) return;
+          (list || []).forEach(s => rows.push({ ...s, tingkat: tKey, kodeMapel: kode }));
         });
       });
-
       soalTampilCache = rows;
-      document.getElementById("viewSoalSummary").textContent =
-        `Menampilkan ${rows.length} soal • Filter: ${viewTingkat === "ALL" ? "Kelas 1 - 3" : labelTingkat(viewTingkat)}${viewMapel ? " • Mapel " + viewMapel : " • Semua Mapel"}.`;
-
-      const tbody = document.getElementById("tblSoal");
-      if (!rows.length) {
-        tbody.innerHTML = `<tr><td colspan="7" style="color:var(--muted);">Belum ada soal pada penyimpanan/filter ini.</td></tr>`;
-        return;
-      }
-
-      tbody.innerHTML = rows.map((s, idx) => {
-        const isKerjakan = s.status !== "Tidak";
-        return `
-          <tr>
-            <td>${idx + 1}</td>
-            <td><strong>${esc(labelTingkat(s.tingkat))}</strong><div class="hint" style="margin:0;">${esc(s.kelasDetail || "")}</div></td>
-            <td>${esc(s.namaMapel || s.kodeMapel)}</td>
-            <td>${esc(s.pertanyaan || "-")}</td>
-            <td><strong>${esc(s.kunci || "-")}</strong></td>
-            <td><span class="pill ${isKerjakan ? "pill-on" : "pill-off"}">${isKerjakan ? "Kerjakan" : "Tidak"}</span></td>
-            <td>
-              <div class="row-actions">
-                <button type="button" class="${isKerjakan ? "active-mode" : "secondary"}" onclick="setStatusSoalTampil(${idx}, 'Kerjakan')">Kerjakan</button>
-                <button type="button" class="${!isKerjakan ? "danger active-mode" : "secondary"}" onclick="setStatusSoalTampil(${idx}, 'Tidak')">Tidak</button>
-              </div>
-            </td>
-          </tr>`;
-      }).join("");
+      document.getElementById("viewSoalSummary").textContent = `Menampilkan ${rows.length} soal.`;
+      document.getElementById("tblSoal").innerHTML = rows.length
+        ? rows.map((s, idx) => {
+            const on = s.status !== "Tidak";
+            return `<tr>
+              <td>${idx + 1}</td>
+              <td><strong>${esc(labelTingkat(s.tingkat))}</strong><div class="hint" style="margin:0;">${esc(s.kelasDetail || "")}</div></td>
+              <td>${esc(s.namaMapel || s.kodeMapel)}</td>
+              <td>${esc(s.pertanyaan || "-")}</td>
+              <td><strong>${esc(s.kunci || "-")}</strong></td>
+              <td><span class="pill ${on ? "pill-on" : "pill-off"}">${on ? "Kerjakan" : "Tidak"}</span></td>
+              <td><div class="row-actions">
+                <button type="button" class="${on ? "active-mode" : "secondary"}" onclick="setStatusSoalTampil(${idx},'Kerjakan')">Kerjakan</button>
+                <button type="button" class="${!on ? "danger active-mode" : "secondary"}" onclick="setStatusSoalTampil(${idx},'Tidak')">Tidak</button>
+              </div></td>
+            </tr>`;
+          }).join("")
+        : `<tr><td colspan="7" style="color:var(--muted);">Belum ada soal.</td></tr>`;
     }
 
     async function setStatusSoalTampil(idx, status) {
-      const s = soalTampilCache[idx];
-      if (!s) return;
+      const s = soalTampilCache[idx]; if (!s) return;
       const vault = loadVault();
-      const bucket = vault[s.tingkat] || {};
-      const list = bucket[s.kodeMapel] || [];
-      const target = list.find(item => String(item.id) === String(s.id));
+      const list = vault[s.tingkat]?.[s.kodeMapel] || [];
+      const target = list.find(x => String(x.id) === String(s.id));
       if (target) target.status = status;
-      bucket[s.kodeMapel] = list;
-      vault[s.tingkat] = bucket;
       saveVault(vault);
-
-      renderVaultBoxes();
-      renderTabelSoal();
-
-      try {
-        await apiPost({
-          action: "setStatusSoal",
-          id: s.id,
-          kelas: s.kelasDetail || labelTingkat(s.tingkat),
-          kodeMapel: s.kodeMapel,
-          status,
-          aktif: status === "Kerjakan"
-        }, { silent: true });
-      } catch {}
-    }
-
-    async function setSemuaSoalStatus(status) {
-      if (!soalTampilCache.length) return;
-      for (let i = 0; i < soalTampilCache.length; i++) {
-        await setStatusSoalTampil(i, status);
-      }
-      alert(`Semua soal yang tampil diatur ke: ${status}`);
+      renderVaultBoxes(); renderTabelSoal();
+      try { await apiPost({ action: "setStatusSoal", id: s.id, status, aktif: status === "Kerjakan" }, { silent: true }); } catch {}
     }
 
     async function sinkronSoalBackend() {
-      const targetMapels = new Set(mapelCache.map(m => String(m.Kode_Mapel || "").trim()).filter(Boolean));
       const vault = loadVault();
-      ["KELAS_1", "KELAS_2", "KELAS_3"].forEach(tKey => {
-        Object.keys(vault[tKey] || {}).forEach(k => targetMapels.add(k));
-      });
-
-      for (const kodeMapel of targetMapels) {
+      const codes = new Set(mapelCache.map(m => String(m.Kode_Mapel || "").trim()).filter(Boolean));
+      ["KELAS_1", "KELAS_2", "KELAS_3"].forEach(t => Object.keys(vault[t] || {}).forEach(k => codes.add(k)));
+      for (const kodeMapel of codes) {
         try {
           const res = await apiPost({ action: "getSoalMapel", kodeMapel }, { silent: true });
           if (res.success && Array.isArray(res.soal) && res.soal.length) {
-            const grouped = { KELAS_1: [], KELAS_2: [], KELAS_3: [] };
+            const grp = { KELAS_1: [], KELAS_2: [], KELAS_3: [] };
             res.soal.forEach((s, i) => {
-              const tKey = detectTingkatKey(s.kelas || s.Kelas);
-              grouped[tKey].push({
-                id: String(s.id ?? s.ID ?? `${kodeMapel}-${i + 1}`),
-                tingkat: tKey,
-                kelasDetail: String(s.kelas || s.Kelas || labelTingkat(tKey)),
-                kodeMapel,
-                namaMapel: String(s.namaMapel || s.Nama_Mapel || kodeMapel),
-                pertanyaan: String(s.pertanyaan || s.Pertanyaan || ""),
-                kunci: String(s.kunci || s.Kunci || "A"),
-                bobot: Number(s.bobot || s.Bobot) || 10,
-                status: (s.status === "Tidak" || s.aktif === false) ? "Tidak" : "Kerjakan"
+              const tKey = detectTingkatKey(s.kelas);
+              grp[tKey].push({
+                id: String(s.id || `${kodeMapel}-${i + 1}`),
+                tingkat: tKey, kelasDetail: String(s.kelas || labelTingkat(tKey)),
+                kodeMapel, namaMapel: String(s.namaMapel || kodeMapel),
+                pertanyaan: String(s.pertanyaan || ""), kunci: String(s.kunci || "A"),
+                bobot: Number(s.bobot) || 10, status: s.status === "Tidak" ? "Tidak" : "Kerjakan"
               });
             });
-            ["KELAS_1", "KELAS_2", "KELAS_3"].forEach(tKey => {
-              if (grouped[tKey].length) {
-                vault[tKey] = vault[tKey] || {};
-                vault[tKey][kodeMapel] = grouped[tKey];
-              }
-            });
+            ["KELAS_1", "KELAS_2", "KELAS_3"].forEach(t => { if (grp[t].length) { vault[t] = vault[t] || {}; vault[t][kodeMapel] = grp[t]; } });
           }
         } catch {}
       }
-
-      saveVault(vault);
-      renderVaultBoxes();
-      refreshMapelFilterDropdown();
-      renderTabelSoal();
+      saveVault(vault); renderVaultBoxes(); refreshMapelFilterDropdown(); renderTabelSoal();
     }
 
-    function detectDelimiter(text) {
-      const firstLine = String(text || "").split(/\r?\n/).find(l => l.trim()) || "";
-      const commas = (firstLine.match(/,/g) || []).length;
-      const semis = (firstLine.match(/;/g) || []).length;
-      const tabs = (firstLine.match(/\t/g) || []).length;
-      if (tabs >= semis && tabs >= commas && tabs > 0) return "\t";
-      if (semis > commas) return ";";
-      return ",";
-    }
+    const detectDelimiter = t => {
+      const l = String(t || "").split(/\r?\n/).find(x => x.trim()) || "";
+      const c = (l.match(/,/g) || []).length, s = (l.match(/;/g) || []).length, tb = (l.match(/\t/g) || []).length;
+      return tb >= s && tb >= c && tb > 0 ? "\t" : s > c ? ";" : ",";
+    };
 
-    function parseCsvLine(line, delimiter = ",") {
-      const out = [];
-      let cur = "";
-      let inQuotes = false;
+    function parseCsvLine(line, d = ",") {
+      const out = []; let cur = "", q = false;
       for (let i = 0; i < line.length; i++) {
         const ch = line[i];
-        if (ch === '"') {
-          if (inQuotes && line[i + 1] === '"') { cur += '"'; i++; }
-          else { inQuotes = !inQuotes; }
-        } else if (ch === delimiter && !inQuotes) {
-          out.push(cur.trim());
-          cur = "";
-        } else {
-          cur += ch;
-        }
+        if (ch === '"') { if (q && line[i + 1] === '"') { cur += '"'; i++; } else q = !q; }
+        else if (ch === d && !q) { out.push(cur.trim()); cur = ""; }
+        else cur += ch;
       }
-      out.push(cur.trim());
-      return out;
+      out.push(cur.trim()); return out;
     }
 
-    function parseSoalItemsFromText(rawText) {
-      const clean = String(rawText || "").replace(/^\uFEFF/, "").trim();
+    function parseSoalItemsFromText(raw) {
+      const clean = String(raw || "").replace(/^\uFEFF/, "").trim();
       if (!clean) return { delimiter: ",", items: [] };
       const delimiter = detectDelimiter(clean);
-      const lines = clean.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      const lines = clean.split(/\r?\n/).map(x => x.trim()).filter(Boolean);
       const items = [];
       for (let i = 0; i < lines.length; i++) {
         const cols = parseCsvLine(lines[i], delimiter);
         if (i === 0 && /pertanyaan|soal|no/i.test(cols[0] || "")) continue;
-        let offset = 0;
-        if (/^\d+$/.test((cols[0] || "").trim()) && cols.length >= 8) offset = 1;
-        const pertanyaan = (cols[offset] || "").trim();
-        if (!pertanyaan) continue;
-        const kunciRaw = String(cols[offset + 6] || "A").trim().toUpperCase().replace(/[^A-E]/g, "");
-        const bobotNum = Number(String(cols[offset + 7] || "10").replace(",", "."));
+        const off = (/^\d+$/.test(cols[0] || "") && cols.length >= 8) ? 1 : 0;
+        if (!cols[off]) continue;
         items.push({
-          pertanyaan,
-          a: (cols[offset + 1] || "").trim(),
-          b: (cols[offset + 2] || "").trim(),
-          c: (cols[offset + 3] || "").trim(),
-          d: (cols[offset + 4] || "").trim(),
-          e: (cols[offset + 5] || "").trim(),
-          kunci: kunciRaw || "A",
-          bobot: bobotNum > 0 ? bobotNum : 10
+          pertanyaan: cols[off], a: cols[off+1]||"", b: cols[off+2]||"", c: cols[off+3]||"", d: cols[off+4]||"", e: cols[off+5]||"",
+          kunci: (cols[off+6]||"A").toUpperCase().replace(/[^A-E]/g,"") || "A",
+          bobot: Number(cols[off+7]) > 0 ? Number(cols[off+7]) : 10
         });
       }
       return { delimiter, items };
     }
 
-    function handleSiswaCsvFile(input) {
-      const f = input.files && input.files[0];
-      if (!f) return;
-      const r = new FileReader();
-      r.onload = () => { document.getElementById("sCsvText").value = String(r.result || "").replace(/^\uFEFF/, ""); };
-      r.readAsText(f, "UTF-8");
-    }
-
-    function handleSoalCsvFile(input) {
-      const f = input.files && input.files[0];
-      if (!f) return;
-      const r = new FileReader();
-      r.onload = () => {
-        document.getElementById("qCsvText").value = String(r.result || "").replace(/^\uFEFF/, "");
-        previewSoalCsv();
-      };
-      r.readAsText(f, "UTF-8");
-    }
+    function handleSiswaCsvFile(inp) { const f = inp.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = () => document.getElementById("sCsvText").value = String(r.result||"").replace(/^\uFEFF/,""); r.readAsText(f,"UTF-8"); }
+    function handleSoalCsvFile(inp) { const f = inp.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = () => { document.getElementById("qCsvText").value = String(r.result||"").replace(/^\uFEFF/,""); previewSoalCsv(); }; r.readAsText(f,"UTF-8"); }
 
     function previewSoalCsv() {
-      const raw = document.getElementById("qCsvText").value;
+      const { delimiter, items } = parseSoalItemsFromText(document.getElementById("qCsvText").value);
       const wrap = document.getElementById("qPreviewWrap");
-      const info = document.getElementById("qPreviewInfo");
-      const tbody = document.getElementById("tblPreviewSoal");
-      const { delimiter, items } = parseSoalItemsFromText(raw);
-      if (!items.length) {
-        wrap.classList.add("hidden");
-        return alert("Belum ada baris soal yang valid.");
-      }
-      const labelDelim = delimiter === ";" ? "Titik Koma (;)" : delimiter === "\t" ? "Tab" : "Koma (,)";
-      info.textContent = `Terdeteksi ${items.length} soal • Pemisah: ${labelDelim}.`;
-      tbody.innerHTML = items.map((s, idx) => `
-        <tr>
-          <td>${idx + 1}</td><td>${esc(s.pertanyaan)}</td><td>${esc(s.a)}</td><td>${esc(s.b)}</td>
-          <td>${esc(s.c)}</td><td>${esc(s.d)}</td><td>${esc(s.e)}</td>
-          <td><strong>${esc(s.kunci)}</strong></td><td>${esc(s.bobot)}</td>
-        </tr>`).join("");
+      if (!items.length) { wrap.classList.add("hidden"); return alert("Tidak ada soal valid."); }
+      document.getElementById("qPreviewInfo").textContent = `Terdeteksi ${items.length} soal (${delimiter === ";" ? ";" : delimiter === "\t" ? "Tab" : ","}).`;
+      document.getElementById("tblPreviewSoal").innerHTML = items.map((s, i) => `<tr><td>${i+1}</td><td>${esc(s.pertanyaan)}</td><td>${esc(s.a)}</td><td>${esc(s.b)}</td><td>${esc(s.c)}</td><td>${esc(s.d)}</td><td>${esc(s.e)}</td><td><strong>${esc(s.kunci)}</strong></td><td>${esc(s.bobot)}</td></tr>`).join("");
       wrap.classList.remove("hidden");
     }
 
-    function bersihkanCsvSoal() {
-      document.getElementById("qCsvText").value = "";
-      document.getElementById("qCsvFile").value = "";
-      document.getElementById("qPreviewWrap").classList.add("hidden");
-    }
-
-    function downloadTemplateSoalCsv() {
-      const csv = [
-        "pertanyaan,a,b,c,d,e,kunci,bobot",
-        "\"Contoh soal pilihan ganda?\",\"Opsi A\",\"Opsi B\",\"Opsi C\",\"Opsi D\",\"Opsi E\",\"A\",10"
-      ].join("\n");
-      triggerDownload(csv, "template-soal-cbt.csv", "text/csv;charset=utf-8;");
-    }
+    function bersihkanCsvSoal() { document.getElementById("qCsvText").value = ""; document.getElementById("qCsvFile").value = ""; document.getElementById("qPreviewWrap").classList.add("hidden"); }
+    function downloadTemplateSoalCsv() { triggerDownload("pertanyaan,a,b,c,d,e,kunci,bobot\n\"Contoh soal?\",\"A\",\"B\",\"C\",\"D\",\"E\",\"A\",10", "template-soal.csv", "text/csv;charset=utf-8;"); }
 
     async function uploadSoalMassal() {
       const { tingkat, kelasDetail, kodeMapel, namaMapel } = getTargetUpload();
-      const raw = document.getElementById("qCsvText").value.trim();
-      if (!kodeMapel) return alert("Pilih Mapel Target Upload terlebih dahulu.");
-      if (!raw) return alert("Pilih file CSV atau tempel isi CSV soal.");
+      const { items: parsed } = parseSoalItemsFromText(document.getElementById("qCsvText").value);
+      if (!kodeMapel) return alert("Pilih Mapel Target dulu.");
+      if (!parsed.length) return alert("CSV soal kosong/tidak valid.");
 
-      const { items: parsed } = parseSoalItemsFromText(raw);
-      if (!parsed.length) return alert("Tidak ada baris soal valid di CSV.");
-
-      const items = parsed.map((it, idx) => ({
-        ...it,
-        id: `${tingkat}-${kodeMapel}-${Date.now()}-${idx + 1}`,
-        tingkat,
-        kelas: kelasDetail,
-        kelasDetail,
-        kodeMapel,
-        namaMapel,
-        status: "Kerjakan",
-        aktif: true
+      const items = parsed.map((it, i) => ({
+        ...it, id: `${tingkat}-${kodeMapel}-${Date.now()}-${i+1}`,
+        tingkat, kelas: kelasDetail, kelasDetail, kodeMapel, namaMapel, status: "Kerjakan", aktif: true
       }));
 
       try {
-        const batchRes = await apiPost({
-          action: "uploadSoalBatch",
-          replace: true,
-          kelas: kelasDetail,
-          kodeMapel,
-          namaMapel,
-          items
-        });
-        let ok = 0;
-        if (batchRes && batchRes.success) ok = batchRes.inserted ?? items.length;
-        else {
-          for (const item of items) {
-            const r = await apiPost({ action: "tambahSoal", ...item }, { silent: true });
-            if (r.success !== false) ok++;
-          }
-        }
-
-        // Otomatis mengganti soal lama pada penyimpanan Kelas + Mapel ini
-        const vault = loadVault();
-        vault[tingkat] = vault[tingkat] || {};
-        vault[tingkat][kodeMapel] = items;
-        saveVault(vault);
-
-        alert(`Selesai mengganti soal lama dengan ${ok} soal baru di ${labelTingkat(tingkat)} • ${namaMapel}.`);
-        bersihkanCsvSoal();
-        renderVaultBoxes();
-        refreshMapelFilterDropdown();
-        renderTabelSoal();
-      } catch (err) { alert(err.message); }
-    }
-
-    function resetFormSoal() {
-      ["qTeks", "qA", "qB", "qC", "qD", "qE"].forEach(id => document.getElementById(id).value = "");
-      document.getElementById("qBobot").value = 10;
-      document.getElementById("qStatusAwal").value = "Kerjakan";
+        const res = await apiPost({ action: "uploadSoalBatch", replace: true, tingkat, kelas: kelasDetail, kelasDetail, kodeMapel, namaMapel, items });
+        if (!res.success) return alert(res.message || "Gagal upload.");
+        const vault = loadVault(); vault[tingkat] = vault[tingkat] || {}; vault[tingkat][kodeMapel] = items; saveVault(vault);
+        alert(`Soal lama diganti dengan ${res.inserted ?? items.length} soal baru.`);
+        bersihkanCsvSoal(); renderVaultBoxes(); refreshMapelFilterDropdown(); renderTabelSoal();
+      } catch (e) { alert(e.message); }
     }
 
     async function tambahSoal() {
       const { tingkat, kelasDetail, kodeMapel, namaMapel } = getTargetUpload();
       const pertanyaan = document.getElementById("qTeks").value.trim();
-      if (!kodeMapel) return alert("Pilih Mapel Target Upload terlebih dahulu.");
-      if (!pertanyaan) return alert("Isi Pertanyaan terlebih dahulu.");
+      if (!kodeMapel || !pertanyaan) return alert("Pilih Mapel dan isi Pertanyaan.");
       const status = document.getElementById("qStatusAwal").value;
-
-      const itemBaru = {
-        id: `${tingkat}-${kodeMapel}-${Date.now()}`,
-        tingkat,
-        kelas: kelasDetail,
-        kelasDetail,
-        kodeMapel,
-        namaMapel,
-        status,
-        aktif: status === "Kerjakan",
-        pertanyaan,
-        a: document.getElementById("qA").value.trim(),
-        b: document.getElementById("qB").value.trim(),
-        c: document.getElementById("qC").value.trim(),
-        d: document.getElementById("qD").value.trim(),
-        e: document.getElementById("qE").value.trim(),
-        kunci: document.getElementById("qKunci").value,
+      const item = {
+        id: `${tingkat}-${kodeMapel}-${Date.now()}`, tingkat, kelas: kelasDetail, kelasDetail, kodeMapel, namaMapel,
+        status, aktif: status === "Kerjakan", pertanyaan,
+        a: document.getElementById("qA").value.trim(), b: document.getElementById("qB").value.trim(),
+        c: document.getElementById("qC").value.trim(), d: document.getElementById("qD").value.trim(),
+        e: document.getElementById("qE").value.trim(), kunci: document.getElementById("qKunci").value,
         bobot: Number(document.getElementById("qBobot").value) || 10
       };
-
       try {
-        const res = await apiPost({ action: "tambahSoal", ...itemBaru });
+        const res = await apiPost({ action: "tambahSoal", ...item });
         alert(res.message || "Soal tersimpan.");
-        const vault = loadVault();
-        vault[tingkat] = vault[tingkat] || {};
-        vault[tingkat][kodeMapel] = [...(vault[tingkat][kodeMapel] || []), { ...itemBaru, id: res.id || itemBaru.id }];
+        const vault = loadVault(); vault[tingkat] = vault[tingkat] || {};
+        vault[tingkat][kodeMapel] = [...(vault[tingkat][kodeMapel] || []), { ...item, id: res.id || item.id }];
         saveVault(vault);
-        resetFormSoal();
-        renderVaultBoxes();
-        refreshMapelFilterDropdown();
-        renderTabelSoal();
-      } catch (err) { alert(err.message); }
+        ["qTeks","qA","qB","qC","qD","qE"].forEach(id => document.getElementById(id).value = "");
+        renderVaultBoxes(); refreshMapelFilterDropdown(); renderTabelSoal();
+      } catch (e) { alert(e.message); }
     }
 
     async function loginGuru() {
-      const username = document.getElementById("userInput").value.trim();
-      const password = document.getElementById("passInput").value.trim();
-      if (!username || !password) return alert("Isi username dan password.");
+      const u = document.getElementById("userInput").value.trim(), p = document.getElementById("passInput").value.trim();
+      if (!u || !p) return alert("Isi username & password.");
       try {
-        const data = await apiPost({ action: "loginGuru", username, password });
-        if (!data.success) return alert(data.message || "Login gagal.");
-        document.getElementById("guruInfo").textContent = `${data.user.nama} (${data.user.username})`;
+        const d = await apiPost({ action: "loginGuru", username: u, password: p });
+        if (!d.success) return alert(d.message || "Login gagal.");
+        document.getElementById("guruInfo").textContent = `${d.user.nama} (${d.user.username})`;
         document.getElementById("guruBar").classList.remove("hidden");
         document.getElementById("loginView").classList.add("hidden");
         document.getElementById("dashView").classList.remove("hidden");
         await loadDashboard();
-      } catch (err) { alert("Koneksi bermasalah: " + err.message); }
+      } catch (e) { alert(e.message); }
     }
 
-    function logoutGuru() {
-      document.getElementById("guruBar").classList.add("hidden");
-      document.getElementById("dashView").classList.add("hidden");
-      document.getElementById("loginView").classList.remove("hidden");
-    }
+    function logoutGuru() { document.getElementById("guruBar").classList.add("hidden"); document.getElementById("dashView").classList.add("hidden"); document.getElementById("loginView").classList.remove("hidden"); }
 
     function switchTab(name, btn) {
       document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
       if (btn) btn.classList.add("active");
-      ["beranda", "siswa", "mapel", "soal", "jadwal", "nilai"].forEach(t => {
-        document.getElementById("tab-" + t).classList.toggle("hidden", t !== name);
-      });
+      ["beranda","siswa","mapel","soal","nilai"].forEach(t => document.getElementById("tab-" + t).classList.toggle("hidden", t !== name));
       if (name === "nilai") loadNilai();
-      if (name === "soal") {
-        onTingkatTargetChange();
-        renderVaultBoxes();
-        refreshMapelFilterDropdown();
-        renderTabelSoal();
-      }
+      if (name === "soal") { onTingkatTargetChange(); renderVaultBoxes(); refreshMapelFilterDropdown(); renderTabelSoal(); }
     }
 
     function refreshKelasOptions() {
-      const setKelas = new Set(["X IPA 1", "XI IPA 1", "XII IPA 1"]);
-      siswaCache.forEach(s => s.Kelas && setKelas.add(String(s.Kelas).trim()));
-      mapelCache.forEach(m => m.Kelas && setKelas.add(String(m.Kelas).trim()));
-      jadwalCache.forEach(j => j.Kelas && setKelas.add(String(j.Kelas).trim()));
-      nilaiCache.forEach(r => r.Kelas && setKelas.add(String(r.Kelas).trim()));
-      const list = Array.from(setKelas).sort();
-
+      const ks = new Set(["X IPA 1","XI IPA 1","XII IPA 1"]);
+      siswaCache.forEach(s => s.Kelas && ks.add(s.Kelas));
+      mapelCache.forEach(m => m.Kelas && ks.add(m.Kelas));
+      nilaiCache.forEach(r => r.Kelas && ks.add(r.Kelas));
+      const list = Array.from(ks).sort();
       document.getElementById("listKelasOpt").innerHTML = list.map(k => `<option value="${esc(k)}"></option>`).join("");
-
-      const selSiswa = document.getElementById("filterKelasSiswa");
-      const prevSiswa = selSiswa.value;
-      selSiswa.innerHTML = `<option value="">Semua Kelas</option>` + list.map(k => `<option value="${esc(k)}">${esc(k)}</option>`).join("");
-      if (list.includes(prevSiswa)) selSiswa.value = prevSiswa;
-
-      const selNilaiKelas = document.getElementById("filterKelasNilai");
-      const prevNilaiKelas = selNilaiKelas.value;
-      selNilaiKelas.innerHTML = `<option value="">Semua Kelas</option>` + list.map(k => `<option value="${esc(k)}">${esc(k)}</option>`).join("");
-      if (list.includes(prevNilaiKelas)) selNilaiKelas.value = prevNilaiKelas;
-
-      const mapelSet = new Set();
-      mapelCache.forEach(m => m.Nama_Mapel && mapelSet.add(String(m.Nama_Mapel).trim()));
-      nilaiCache.forEach(r => r.Mapel && mapelSet.add(String(r.Mapel).trim()));
-      const mapelList = Array.from(mapelSet).sort();
-
-      const selNilaiMapel = document.getElementById("filterMapelNilai");
-      const prevNilaiMapel = selNilaiMapel.value;
-      selNilaiMapel.innerHTML = `<option value="">Semua Mapel</option>` + mapelList.map(m => `<option value="${esc(m)}">${esc(m)}</option>`).join("");
-      if (mapelList.includes(prevNilaiMapel)) selNilaiMapel.value = prevNilaiMapel;
+      ["filterKelasSiswa","filterKelasNilai"].forEach(id => {
+        const sel = document.getElementById(id), prev = sel.value;
+        sel.innerHTML = `<option value="">Semua Kelas</option>` + list.map(k => `<option value="${esc(k)}">${esc(k)}</option>`).join("");
+        if (list.includes(prev)) sel.value = prev;
+      });
+      const ms = new Set();
+      mapelCache.forEach(m => m.Nama_Mapel && ms.add(m.Nama_Mapel));
+      nilaiCache.forEach(r => r.Mapel && ms.add(r.Mapel));
+      const mList = Array.from(ms).sort();
+      const selM = document.getElementById("filterMapelNilai"), prevM = selM.value;
+      selM.innerHTML = `<option value="">Semua Mapel</option>` + mList.map(m => `<option value="${esc(m)}">${esc(m)}</option>`).join("");
+      if (mList.includes(prevM)) selM.value = prevM;
     }
 
     async function loadDashboard() {
-      const data = await apiPost({ action: "getDashboardGuru" });
-      if (!data.success) return alert(data.message || "Gagal memuat dashboard.");
-      document.getElementById("stSiswa").textContent = data.stats?.totalSiswa ?? 0;
-      document.getElementById("stMapel").textContent = data.stats?.totalMapel ?? 0;
-      document.getElementById("stJadwal").textContent = data.stats?.ujianAktif ?? 0;
-      document.getElementById("stSoal").textContent = data.stats?.totalSoal ?? 0;
-
-      siswaCache = data.siswa || [];
-      mapelCache = data.mapel || [];
-      jadwalCache = data.jadwal || [];
-
-      refreshKelasOptions();
-      renderTabelSiswa();
-      renderTabelMapel();
-      renderTabelJadwal();
-      onTingkatTargetChange();
-      renderVaultBoxes();
-      refreshMapelFilterDropdown();
-      renderTabelSoal();
+      const d = await apiPost({ action: "getDashboardGuru" });
+      if (!d.success) return alert(d.message || "Gagal memuat.");
+      document.getElementById("stSiswa").textContent = d.stats?.totalSiswa ?? 0;
+      document.getElementById("stMapel").textContent = d.stats?.totalMapel ?? 0;
+      document.getElementById("stPost").textContent = d.stats?.mapelPost ?? 0;
+      document.getElementById("stSoal").textContent = d.stats?.totalSoal ?? 0;
+      siswaCache = d.siswa || []; mapelCache = d.mapel || [];
+      refreshKelasOptions(); renderTabelSiswa(); renderTabelMapel();
+      onTingkatTargetChange(); renderVaultBoxes(); refreshMapelFilterDropdown(); renderTabelSoal();
     }
 
     function renderTabelSiswa() {
       const k = document.getElementById("filterKelasSiswa").value.trim().toLowerCase();
-      const rows = k ? siswaCache.filter(s => String(s.Kelas || "").trim().toLowerCase() === k) : siswaCache;
+      const rows = k ? siswaCache.filter(s => String(s.Kelas||"").toLowerCase() === k) : siswaCache;
       document.getElementById("tblSiswa").innerHTML = rows.length
         ? rows.map(s => `<tr><td>${esc(s.NISN)}</td><td>${esc(s.Nama)}</td><td>${esc(s.Kelas)}</td><td>${esc(s.Status)}</td></tr>`).join("")
-        : `<tr><td colspan="4" style="color:var(--muted);">Belum ada data siswa.</td></tr>`;
+        : `<tr><td colspan="4" style="color:var(--muted);">Belum ada siswa.</td></tr>`;
     }
 
     function renderTabelMapel() {
       document.getElementById("tblMapel").innerHTML = mapelCache.length
-        ? mapelCache.map(m => `
-            <tr>
-              <td>${esc(m.Kode_Mapel)}</td><td>${esc(m.Nama_Mapel)}</td><td>${esc(m.Guru_Pengampu)}</td><td>${esc(m.Kelas)}</td>
+        ? mapelCache.map(m => {
+            const isPost = m.Status_Post === "POST";
+            return `<tr>
+              <td>${esc(m.Kode_Mapel)}</td><td>${esc(m.Nama_Mapel)}</td><td>${esc(m.Guru_Pengampu)}</td><td>${esc(m.Kelas)}</td><td>${esc(m.Durasi)} mnt</td>
+              <td><span class="pill ${isPost ? "pill-on" : "pill-off"}">${isPost ? "POST" : "TIDAK"}</span></td>
+              <td><div class="row-actions">
+                <button type="button" class="${isPost ? "active-mode" : "secondary"}" onclick="setPostMapel('${esc(m.Kode_Mapel)}','${esc(m.Kelas)}','POST')">POST</button>
+                <button type="button" class="${!isPost ? "danger active-mode" : "secondary"}" onclick="setPostMapel('${esc(m.Kode_Mapel)}','${esc(m.Kelas)}','TIDAK')">TIDAK</button>
+              </div></td>
               <td><button type="button" class="danger" onclick="hapusMapel('${esc(m.Kode_Mapel)}')">Hapus</button></td>
-            </tr>`).join("")
-        : `<tr><td colspan="5" style="color:var(--muted);">Belum ada data mapel.</td></tr>`;
+            </tr>`;
+          }).join("")
+        : `<tr><td colspan="8" style="color:var(--muted);">Belum ada mapel.</td></tr>`;
     }
 
-    function renderTabelJadwal() {
-      document.getElementById("tblJadwal").innerHTML = jadwalCache.length
-        ? jadwalCache.map(j => `
-            <tr>
-              <td>${esc(j.Kode_Ujian)}</td><td>${esc(j.Mapel)}</td><td>${esc(j.Kelas)}</td><td>${esc(j.Tanggal)}</td><td>${esc(j.Status_Aktif)}</td>
-              <td><button type="button" class="secondary" onclick="toggleJadwal('${esc(j.Kode_Ujian)}')">Ubah Status</button></td>
-            </tr>`).join("")
-        : `<tr><td colspan="6" style="color:var(--muted);">Belum ada jadwal ujian.</td></tr>`;
-    }
-
-    function resetFormSiswa() {
-      ["sNisn", "sNama", "sKelas"].forEach(id => document.getElementById(id).value = "");
-      document.getElementById("sStatus").value = "Aktif";
-    }
-
-    async function tambahSiswa() {
-      const nisn = document.getElementById("sNisn").value.trim();
-      const nama = document.getElementById("sNama").value.trim();
-      const kelas = document.getElementById("sKelas").value.trim();
-      const status = document.getElementById("sStatus").value;
-      if (!nisn || !nama || !kelas) return alert("Lengkapi NISN, Nama, dan Kelas.");
+    async function setPostMapel(kode, kelas, statusPost) {
       try {
-        const res = await apiPost({ action: "tambahSiswa", nisn, nama, kelas, status });
-        alert(res.message || "Siswa tersimpan.");
-        resetFormSiswa();
+        const res = await apiPost({ action: "setStatusMapel", kode, kelas, statusPost });
+        if (!res.success) return alert(res.message || "Gagal.");
         await loadDashboard();
-      } catch (err) { alert(err.message); }
+      } catch (e) { alert(e.message); }
+    }
+
+    function resetFormSiswa() { ["sNisn","sNama","sKelas"].forEach(id => document.getElementById(id).value = ""); }
+    async function tambahSiswa() {
+      const nisn = sNisn.value.trim(), nama = sNama.value.trim(), kelas = sKelas.value.trim(), status = sStatus.value;
+      if (!nisn || !nama || !kelas) return alert("Lengkapi data siswa.");
+      const res = await apiPost({ action: "tambahSiswa", nisn, nama, kelas, status });
+      alert(res.message || "Tersimpan."); resetFormSiswa(); await loadDashboard();
     }
 
     async function uploadSiswaMassal() {
-      const raw = document.getElementById("sCsvText").value.trim();
-      const kelasDefault = document.getElementById("sCsvKelas").value.trim();
-      if (!raw) return alert("Masukkan atau pilih file CSV siswa terlebih dahulu.");
-      const delimiter = detectDelimiter(raw);
-      const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
-      const list = [];
+      const raw = sCsvText.value.trim(), kd = sCsvKelas.value.trim();
+      if (!raw) return alert("CSV kosong.");
+      const d = detectDelimiter(raw), lines = raw.split(/\r?\n/).map(x=>x.trim()).filter(Boolean), list = [];
       for (let i = 0; i < lines.length; i++) {
-        const cols = parseCsvLine(lines[i], delimiter);
-        if (i === 0 && /nisn/i.test(cols[0] || "")) continue;
-        const nisn = cols[0] || "", nama = cols[1] || "", kelas = cols[2] || kelasDefault, status = cols[3] || "Aktif";
-        if (nisn && nama && kelas) list.push({ nisn, nama, kelas, status });
+        const c = parseCsvLine(lines[i], d);
+        if (i === 0 && /nisn/i.test(c[0]||"")) continue;
+        if (c[0] && c[1] && (c[2]||kd)) list.push({ nisn: c[0], nama: c[1], kelas: c[2]||kd, status: c[3]||"Aktif" });
       }
-      if (!list.length) return alert("Format CSV siswa tidak valid.");
-      try {
-        let ok = 0;
-        for (const item of list) {
-          const res = await apiPost({ action: "tambahSiswa", ...item });
-          if (res.success !== false) ok++;
-        }
-        alert(`Selesai upload ${ok} dari ${list.length} siswa.`);
-        document.getElementById("sCsvText").value = "";
-        document.getElementById("sCsvFile").value = "";
-        await loadDashboard();
-      } catch (err) { alert(err.message); }
+      for (const item of list) await apiPost({ action: "tambahSiswa", ...item }, { silent: true });
+      alert(`Upload ${list.length} siswa selesai.`); sCsvText.value = ""; await loadDashboard();
     }
 
-    function resetFormMapel() {
-      ["mKode", "mNama", "mGuru", "mKelas"].forEach(id => document.getElementById(id).value = "");
-    }
-
+    function resetFormMapel() { ["mKode","mNama","mGuru","mKelas"].forEach(id => document.getElementById(id).value = ""); mDurasi.value = 60; }
     async function tambahMapel() {
-      const kode = document.getElementById("mKode").value.trim();
-      const nama = document.getElementById("mNama").value.trim();
-      const guru = document.getElementById("mGuru").value.trim();
-      const kelas = document.getElementById("mKelas").value.trim();
-      if (!kode || !nama) return alert("Lengkapi Kode Mapel dan Nama Mapel.");
-      try {
-        const res = await apiPost({ action: "crudMapel", mode: "tambah", kode, nama, guru, kelas });
-        alert(res.message || "Mapel tersimpan.");
-        resetFormMapel();
-        await loadDashboard();
-      } catch (err) { alert(err.message); }
+      const kode = mKode.value.trim(), nama = mNama.value.trim(), guru = mGuru.value.trim(), kelas = mKelas.value.trim(), statusPost = mPost.value, durasi = Number(mDurasi.value)||60;
+      if (!kode || !nama) return alert("Lengkapi Kode & Nama Mapel.");
+      const res = await apiPost({ action: "crudMapel", mode: "tambah", kode, nama, guru, kelas, statusPost, durasi });
+      alert(res.message || "Mapel tersimpan."); resetFormMapel(); await loadDashboard();
     }
-
-    async function hapusMapel(kode) {
-      if (!confirm(`Hapus mapel ${kode}?`)) return;
-      try {
-        const res = await apiPost({ action: "crudMapel", mode: "hapus", kode });
-        alert(res.message || "Mapel dihapus.");
-        await loadDashboard();
-      } catch (err) { alert(err.message); }
-    }
-
-    function resetFormJadwal() {
-      ["jKode", "jMapel", "jKelas", "jTgl", "jJam"].forEach(id => document.getElementById(id).value = "");
-      document.getElementById("jDurasi").value = 60;
-    }
-
-    async function simpanJadwal() {
-      const kodeUjian = document.getElementById("jKode").value.trim();
-      const mapel = document.getElementById("jMapel").value.trim();
-      const kelas = document.getElementById("jKelas").value.trim();
-      if (!kodeUjian || !mapel || !kelas) return alert("Lengkapi Kode Ujian, Kode Mapel, dan Kelas.");
-      try {
-        const res = await apiPost({
-          action: "simpanJadwal", kodeUjian, mapel, kelas,
-          tanggal: document.getElementById("jTgl").value,
-          jamMulai: document.getElementById("jJam").value.trim(),
-          durasi: Number(document.getElementById("jDurasi").value) || 60,
-          tampilNilai: "Ya", acakSoal: "Ya"
-        });
-        alert(res.message || "Jadwal tersimpan.");
-        resetFormJadwal();
-        await loadDashboard();
-      } catch (err) { alert(err.message); }
-    }
-
-    async function toggleJadwal(kodeUjian) {
-      try {
-        const res = await apiPost({ action: "toggleJadwal", kodeUjian });
-        alert(res.status ? `Status: ${res.status}` : (res.message || "Status diperbarui."));
-        await loadDashboard();
-      } catch (err) { alert(err.message); }
-    }
+    async function hapusMapel(kode) { if (!confirm(`Hapus ${kode}?`)) return; await apiPost({ action: "crudMapel", mode: "hapus", kode }); await loadDashboard(); }
 
     async function loadNilai() {
-      try {
-        const res = await apiPost({ action: "getRekapNilai" });
-        if (!res.success) return alert(res.message || "Gagal memuat nilai.");
-        nilaiCache = res.data || [];
-        refreshKelasOptions();
-        renderTabelNilai();
-      } catch (err) { alert(err.message); }
+      const res = await apiPost({ action: "getRekapNilai" });
+      if (res.success) { nilaiCache = res.data || []; refreshKelasOptions(); renderTabelNilai(); }
     }
-
-    function getFilteredNilai() {
-      const k = document.getElementById("filterKelasNilai").value.trim().toLowerCase();
-      const m = document.getElementById("filterMapelNilai").value.trim().toLowerCase();
-      return nilaiCache.filter(r => (!k || String(r.Kelas || "").trim().toLowerCase() === k) && (!m || String(r.Mapel || "").trim().toLowerCase() === m));
-    }
-
+    const getFilteredNilai = () => {
+      const k = filterKelasNilai.value.trim().toLowerCase(), m = filterMapelNilai.value.trim().toLowerCase();
+      return nilaiCache.filter(r => (!k || String(r.Kelas||"").toLowerCase()===k) && (!m || String(r.Mapel||"").toLowerCase()===m));
+    };
     function renderTabelNilai() {
       const rows = getFilteredNilai();
-      document.getElementById("tblNilai").innerHTML = rows.length
-        ? rows.map(r => `<tr><td>${esc(r.NISN)}</td><td>${esc(r.Nama)}</td><td>${esc(r.Kelas)}</td><td>${esc(r.Mapel)}</td><td>${esc(r.Benar)}</td><td>${esc(r.Salah)}</td><td><strong>${esc(r.Nilai_Akhir)}</strong></td><td>${esc(r.Waktu)}</td></tr>`).join("")
-        : `<tr><td colspan="8" style="color:var(--muted);">Belum ada data nilai untuk filter ini.</td></tr>`;
+      tblNilai.innerHTML = rows.length ? rows.map(r => `<tr><td>${esc(r.NISN)}</td><td>${esc(r.Nama)}</td><td>${esc(r.Kelas)}</td><td>${esc(r.Mapel)}</td><td>${esc(r.Benar)}</td><td>${esc(r.Salah)}</td><td><strong>${esc(r.Nilai_Akhir)}</strong></td><td>${esc(r.Waktu)}</td></tr>`).join("") : `<tr><td colspan="8" style="color:var(--muted);">Belum ada nilai.</td></tr>`;
     }
+    function triggerDownload(c, fn, mime) { const b = new Blob([c],{type:mime}); const u = URL.createObjectURL(b); const a = document.createElement("a"); a.href=u; a.download=fn; a.click(); URL.revokeObjectURL(u); }
+    function downloadNilaiCsv() { const rows = getFilteredNilai(); if (!rows.length) return; const h = ["NISN","Nama","Kelas","Mapel","Benar","Salah","Nilai_Akhir","Waktu"]; triggerDownload("\uFEFF"+[h.join(","),...rows.map(r=>h.map(k=>`"${String(r[k]??"").replace(/"/g,'""')}"`).join(","))].join("\n"),"rekap-nilai.csv","text/csv;charset=utf-8;"); }
+    function downloadNilaiExcel() { const rows = getFilteredNilai(); if (!rows.length) return; triggerDownload(`<html><head><meta charset="UTF-8"/></head><body><table border="1"><tr><th>NISN</th><th>Nama</th><th>Kelas</th><th>Mapel</th><th>Benar</th><th>Salah</th><th>Nilai</th><th>Waktu</th></tr>${rows.map(r=>`<tr><td>${esc(r.NISN)}</td><td>${esc(r.Nama)}</td><td>${esc(r.Kelas)}</td><td>${esc(r.Mapel)}</td><td>${esc(r.Benar)}</td><td>${esc(r.Salah)}</td><td>${esc(r.Nilai_Akhir)}</td><td>${esc(r.Waktu)}</td></tr>`).join("")}</table></body></html>`,"rekap-nilai.xls","application/vnd.ms-excel;charset=utf-8;"); }
 
-    function triggerDownload(content, filename, mime) {
-      const blob = new Blob([content], { type: mime });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url; a.download = filename; a.click();
-      URL.revokeObjectURL(url);
-    }
-
-    function namaFileRekap(ext) {
-      const k = (document.getElementById("filterKelasNilai").value || "Semua-Kelas").replace(/[^a-zA-Z0-9_-]+/g, "-");
-      const m = (document.getElementById("filterMapelNilai").value || "Semua-Mapel").replace(/[^a-zA-Z0-9_-]+/g, "-");
-      return `rekap-nilai-${k}-${m}.${ext}`;
-    }
-
-    function downloadNilaiCsv() {
-      const rows = getFilteredNilai();
-      if (!rows.length) return alert("Tidak ada data nilai untuk diunduh.");
-      const header = ["NISN", "Nama", "Kelas", "Mapel", "Benar", "Salah", "Nilai_Akhir", "Waktu"];
-      const csvLines = [header.join(",")];
-      rows.forEach(r => {
-        csvLines.push([r.NISN, r.Nama, r.Kelas, r.Mapel, r.Benar, r.Salah, r.Nilai_Akhir, r.Waktu]
-          .map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(","));
-      });
-      triggerDownload("\uFEFF" + csvLines.join("\n"), namaFileRekap("csv"), "text/csv;charset=utf-8;");
-    }
-
-    function downloadNilaiExcel() {
-      const rows = getFilteredNilai();
-      if (!rows.length) return alert("Tidak ada data nilai untuk diunduh.");
-      const htmlTable = `<html><head><meta charset="UTF-8" /></head><body><table border="1"><thead><tr><th>NISN</th><th>Nama</th><th>Kelas</th><th>Mapel</th><th>Benar</th><th>Salah</th><th>Nilai Akhir</th><th>Waktu</th></tr></thead><tbody>${rows.map(r => `<tr><td>${esc(r.NISN)}</td><td>${esc(r.Nama)}</td><td>${esc(r.Kelas)}</td><td>${esc(r.Mapel)}</td><td>${esc(r.Benar)}</td><td>${esc(r.Salah)}</td><td>${esc(r.Nilai_Akhir)}</td><td>${esc(r.Waktu)}</td></tr>`).join("")}</tbody></table></body></html>`;
-      triggerDownload(htmlTable, namaFileRekap("xls"), "application/vnd.ms-excel;charset=utf-8;");
-    }
-
-    onTingkatTargetChange();
-    renderVaultBoxes();
-    refreshMapelFilterDropdown();
-    renderTabelSoal();
+    onTingkatTargetChange(); renderVaultBoxes(); refreshMapelFilterDropdown(); renderTabelSoal();
   </script>
 </body>
 </html>
