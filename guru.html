@@ -199,6 +199,19 @@
           </div>
         </div>
 
+        <div style="margin:10px 0 14px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:#ffffff;">
+          <div class="row-actions" style="justify-content:space-between;margin-bottom:6px;">
+            <strong style="font-size:13px;">Arsip Tersimpan per Kelas &amp; Mapel</strong>
+            <div class="row-actions">
+              <input id="qSalinKelasTujuan" list="listKelasOpt" placeholder="Kelas tujuan salin (cth: X IPA 2)" style="width:auto;min-width:210px;padding:6px 10px;font-size:12px;" />
+              <button type="button" class="secondary" onclick="salinBankSoalKeKelas()">Salin Soal ke Kelas Ini</button>
+            </div>
+          </div>
+          <div id="bankSoalChips" class="row-actions" style="gap:6px;">
+            <span class="hint" style="margin:0;">Belum ada arsip soal per kelas.</span>
+          </div>
+        </div>
+
         <h4 style="margin:14px 0 6px;">Upload CSV Soal (Masuk Tepat ke Kelas &amp; Mapel Terpilih)</h4>
         <div class="form-grid">
           <div>
@@ -210,10 +223,23 @@
           </div>
         </div>
         <textarea id="qCsvText" rows="5" placeholder="pertanyaan,a,b,c,d,e,kunci,bobot&#10;Rukun Islam ada berapa?,3,4,5,6,7,C,10"></textarea>
-        <div class="hint">Format: <code>pertanyaan,a,b,c,d,e,kunci,bobot</code>. Disimpan dengan kunci <code>kelas</code> + <code>kodeMapel</code>.</div>
+        <div class="hint">Format: <code>pertanyaan,a,b,c,d,e,kunci,bobot</code> (mendukung koma <code>,</code>, titik koma <code>;</code>, atau Tab).</div>
         <div class="row-actions" style="margin-top:8px;">
+          <button type="button" class="secondary" onclick="previewSoalCsv()">Cek / Pratinjau CSV</button>
           <button type="button" onclick="uploadSoalMassal()">Upload Soal ke Kelas &amp; Mapel Ini</button>
           <button type="button" class="secondary" onclick="bersihkanCsvSoal()">Bersihkan CSV</button>
+        </div>
+
+        <div id="qPreviewWrap" class="hidden" style="margin-top:12px;overflow-x:auto;border:1px solid var(--border);border-radius:8px;padding:10px;background:#f8fafc;">
+          <div id="qPreviewInfo" style="font-size:12px;font-weight:700;color:var(--primary);margin-bottom:6px;"></div>
+          <table>
+            <thead>
+              <tr>
+                <th>No</th><th>Pertanyaan</th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>Kunci</th><th>Bobot</th>
+              </tr>
+            </thead>
+            <tbody id="tblPreviewSoal"></tbody>
+          </table>
         </div>
 
         <hr style="margin:18px 0;border:none;border-top:1px solid var(--border);" />
@@ -319,6 +345,7 @@
 
   <script>
     const API_URL = "https://script.google.com/macros/s/AKfycbxIbuqqAuinaFeCr0fhjuuzSaCyoMM3DsLdkIzyE78YXbiLdMNCEH4x-q3hRK3NBBfM/exec";
+    const BANK_SOAL_STORAGE_KEY = "cbt_bank_soal_kelas_mapel_v1";
 
     let siswaCache = [];
     let mapelCache = [];
@@ -362,7 +389,17 @@
       }
     }
 
-    function parseCsvLine(line) {
+    function detectDelimiter(text) {
+      const firstLine = String(text || "").split(/\r?\n/).find(l => l.trim()) || "";
+      const commas = (firstLine.match(/,/g) || []).length;
+      const semis = (firstLine.match(/;/g) || []).length;
+      const tabs = (firstLine.match(/\t/g) || []).length;
+      if (tabs >= semis && tabs >= commas && tabs > 0) return "\t";
+      if (semis > commas) return ";";
+      return ",";
+    }
+
+    function parseCsvLine(line, delimiter = ",") {
       const out = [];
       let cur = "";
       let inQuotes = false;
@@ -371,7 +408,7 @@
         if (ch === '"') {
           if (inQuotes && line[i + 1] === '"') { cur += '"'; i++; }
           else { inQuotes = !inQuotes; }
-        } else if (ch === "," && !inQuotes) {
+        } else if (ch === delimiter && !inQuotes) {
           out.push(cur.trim());
           cur = "";
         } else {
@@ -382,20 +419,90 @@
       return out;
     }
 
+    function parseSoalItemsFromText(rawText) {
+      const clean = String(rawText || "").replace(/^\uFEFF/, "").trim();
+      if (!clean) return { delimiter: ",", items: [] };
+
+      const delimiter = detectDelimiter(clean);
+      const lines = clean.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      const items = [];
+
+      for (let i = 0; i < lines.length; i++) {
+        const cols = parseCsvLine(lines[i], delimiter);
+        if (i === 0 && /pertanyaan|soal|no/i.test(cols[0] || "")) continue;
+
+        let offset = 0;
+        if (/^\d+$/.test((cols[0] || "").trim()) && cols.length >= 8) {
+          offset = 1;
+        }
+
+        const pertanyaan = (cols[offset] || "").trim();
+        if (!pertanyaan) continue;
+
+        const kunciRaw = String(cols[offset + 6] || "A").trim().toUpperCase().replace(/[^A-E]/g, "");
+        const bobotNum = Number(String(cols[offset + 7] || "10").replace(",", "."));
+
+        items.push({
+          pertanyaan,
+          a: (cols[offset + 1] || "").trim(),
+          b: (cols[offset + 2] || "").trim(),
+          c: (cols[offset + 3] || "").trim(),
+          d: (cols[offset + 4] || "").trim(),
+          e: (cols[offset + 5] || "").trim(),
+          kunci: kunciRaw || "A",
+          bobot: bobotNum > 0 ? bobotNum : 10
+        });
+      }
+      return { delimiter, items };
+    }
+
     function handleSiswaCsvFile(input) {
       const f = input.files && input.files[0];
       if (!f) return;
       const r = new FileReader();
-      r.onload = () => { document.getElementById("sCsvText").value = String(r.result || ""); };
-      r.readAsText(f);
+      r.onload = () => { document.getElementById("sCsvText").value = String(r.result || "").replace(/^\uFEFF/, ""); };
+      r.readAsText(f, "UTF-8");
     }
 
     function handleSoalCsvFile(input) {
       const f = input.files && input.files[0];
       if (!f) return;
       const r = new FileReader();
-      r.onload = () => { document.getElementById("qCsvText").value = String(r.result || ""); };
-      r.readAsText(f);
+      r.onload = () => {
+        document.getElementById("qCsvText").value = String(r.result || "").replace(/^\uFEFF/, "");
+        previewSoalCsv();
+      };
+      r.readAsText(f, "UTF-8");
+    }
+
+    function previewSoalCsv() {
+      const raw = document.getElementById("qCsvText").value;
+      const wrap = document.getElementById("qPreviewWrap");
+      const info = document.getElementById("qPreviewInfo");
+      const tbody = document.getElementById("tblPreviewSoal");
+
+      const { delimiter, items } = parseSoalItemsFromText(raw);
+      if (!items.length) {
+        wrap.classList.add("hidden");
+        return alert("Belum ada baris soal yang valid. Pastikan formatnya benar.");
+      }
+
+      const labelDelim = delimiter === ";" ? "Titik Koma (;)" : delimiter === "\t" ? "Tab" : "Koma (,)";
+      info.textContent = `Terdeteksi ${items.length} soal • Pemisah: ${labelDelim}. Periksa tabel di bawah sebelum klik Upload.`;
+      tbody.innerHTML = items.map((s, idx) => `
+        <tr>
+          <td>${idx + 1}</td>
+          <td>${esc(s.pertanyaan)}</td>
+          <td>${esc(s.a)}</td>
+          <td>${esc(s.b)}</td>
+          <td>${esc(s.c)}</td>
+          <td>${esc(s.d)}</td>
+          <td>${esc(s.e)}</td>
+          <td><strong>${esc(s.kunci)}</strong></td>
+          <td>${esc(s.bobot)}</td>
+        </tr>
+      `).join("");
+      wrap.classList.remove("hidden");
     }
 
     async function loginGuru() {
@@ -510,43 +617,126 @@
       if (reload && kodeMapel) loadSoalTarget();
     }
 
-    function soalFlagKey(kelas, kodeMapel) {
-      return `cbt_soal_flag_${String(kelas || "").toLowerCase()}_${String(kodeMapel || "").toLowerCase()}`;
+    function bankKey(kelas, kodeMapel) {
+      const k = String(kelas || "TANPA-KELAS").trim().toUpperCase().replace(/\s+/g, " ");
+      const m = String(kodeMapel || "").trim().toUpperCase().replace(/\s+/g, " ");
+      return `${k}::${m}`;
     }
 
-    function loadSoalFlags(kelas, kodeMapel) {
-      try { return JSON.parse(localStorage.getItem(soalFlagKey(kelas, kodeMapel)) || "{}"); }
+    function loadBankSoalAll() {
+      try { return JSON.parse(localStorage.getItem(BANK_SOAL_STORAGE_KEY) || "{}"); }
       catch { return {}; }
     }
 
-    function saveSoalFlags(kelas, kodeMapel, flags) {
-      try { localStorage.setItem(soalFlagKey(kelas, kodeMapel), JSON.stringify(flags)); } catch {}
+    function saveBankSoalAll(obj) {
+      try { localStorage.setItem(BANK_SOAL_STORAGE_KEY, JSON.stringify(obj)); } catch {}
+    }
+
+    function getBankSoalEntry(kelas, kodeMapel) {
+      const all = loadBankSoalAll();
+      return all[bankKey(kelas, kodeMapel)] || null;
+    }
+
+    function saveBankSoalEntry(kelas, kodeMapel, namaMapel, soalList) {
+      const all = loadBankSoalAll();
+      const key = bankKey(kelas, kodeMapel);
+      all[key] = {
+        kelas: String(kelas || "").trim(),
+        kodeMapel: String(kodeMapel || "").trim(),
+        namaMapel: String(namaMapel || kodeMapel || "").trim(),
+        updatedAt: new Date().toISOString(),
+        soal: soalList
+      };
+      saveBankSoalAll(all);
+      renderBankSoalChips();
+    }
+
+    function renderBankSoalChips() {
+      const wrap = document.getElementById("bankSoalChips");
+      if (!wrap) return;
+      const all = loadBankSoalAll();
+      const entries = Object.values(all).filter(e => Array.isArray(e.soal) && e.soal.length > 0);
+      if (!entries.length) {
+        wrap.innerHTML = `<span class="hint" style="margin:0;">Belum ada arsip soal per kelas.</span>`;
+        return;
+      }
+
+      entries.sort((a, b) => `${a.kelas} ${a.namaMapel}`.localeCompare(`${b.kelas} ${b.namaMapel}`));
+      wrap.innerHTML = entries.map(e => {
+        const aktifCount = e.soal.filter(s => s.status !== "Tidak").length;
+        return `
+          <button type="button" class="secondary" style="font-size:12px;padding:6px 10px;"
+            onclick="pilihBankSoal('${esc(e.kelas)}', '${esc(e.kodeMapel)}')">
+            ${esc(e.kelas)} • ${esc(e.namaMapel)} (${aktifCount}/${e.soal.length} aktif)
+          </button>`;
+      }).join("");
+    }
+
+    function pilihBankSoal(kelas, kodeMapel) {
+      const selKelas = document.getElementById("qKelasTarget");
+      const selMapel = document.getElementById("qMapelTarget");
+      if (selKelas) selKelas.value = kelas;
+      onKelasSoalChange(false);
+      if (selMapel) selMapel.value = kodeMapel;
+      onMapelSoalChange(true);
+    }
+
+    function salinBankSoalKeKelas() {
+      const { kelas, kodeMapel, namaMapel } = getTargetSoal();
+      const kelasTujuan = (document.getElementById("qSalinKelasTujuan")?.value || "").trim();
+      if (!kelas || !kodeMapel) return alert("Pilih Kelas & Mapel sumber terlebih dahulu.");
+      if (!kelasTujuan) return alert("Isi Kelas tujuan salin terlebih dahulu.");
+
+      const sumber = getBankSoalEntry(kelas, kodeMapel);
+      const daftar = (sumber && Array.isArray(sumber.soal) && sumber.soal.length) ? sumber.soal : soalCache;
+      if (!daftar.length) return alert("Tidak ada soal pada kelas & mapel sumber untuk disalin.");
+
+      const salinan = daftar.map((s, idx) => ({
+        ...s,
+        id: `SOAL-${kelasTujuan.replace(/[^A-Za-z0-9]/g, "").toUpperCase()}-${kodeMapel.toUpperCase()}-${String(idx + 1).padStart(3, "0")}`,
+        kelas: kelasTujuan
+      }));
+
+      saveBankSoalEntry(kelasTujuan, kodeMapel, namaMapel, salinan);
+      alert(`Berhasil menyalin ${salinan.length} soal ke arsip ${kelasTujuan} • ${namaMapel}.`);
     }
 
     async function loadSoalTarget() {
       const { kelas, kodeMapel } = getTargetSoal();
       const tbody = document.getElementById("tblSoal");
+      renderBankSoalChips();
+
       if (!kodeMapel) {
         soalCache = [];
         tbody.innerHTML = `<tr><td colspan="5" style="color:var(--muted);">Pilih Kelas dan Mapel terlebih dahulu.</td></tr>`;
         return;
       }
 
-      const flags = loadSoalFlags(kelas, kodeMapel);
+      const entry = getBankSoalEntry(kelas, kodeMapel);
+      const localSoal = (entry && Array.isArray(entry.soal)) ? entry.soal : [];
+
       try {
         const res = await apiPost({ action: "getSoalMapel", kelas, kodeMapel }, { silent: true });
-        if (res.success && Array.isArray(res.soal)) {
+        if (res.success && Array.isArray(res.soal) && res.soal.length) {
+          const localMap = new Map(localSoal.map(s => [String(s.id), s]));
           soalCache = res.soal.map((s, idx) => {
             const id = String(s.id ?? s.ID ?? idx + 1);
-            const backendAktif = s.status === "Tidak" || s.aktif === false ? "Tidak" : "Kerjakan";
-            const status = flags[id] || backendAktif;
-            return { ...s, id, status };
+            const backendStatus = (s.status === "Tidak" || s.aktif === false) ? "Tidak" : "Kerjakan";
+            const loc = localMap.get(id);
+            return {
+              ...s,
+              id,
+              kelas: s.kelas || kelas,
+              kodeMapel: s.kodeMapel || kodeMapel,
+              status: loc ? loc.status : backendStatus
+            };
           });
+          saveBankSoalEntry(kelas, kodeMapel, res.soal[0].namaMapel || kodeMapel, soalCache);
         } else {
-          soalCache = [];
+          soalCache = localSoal;
         }
       } catch {
-        soalCache = [];
+        soalCache = localSoal;
       }
       renderTabelSoal();
     }
@@ -580,10 +770,8 @@
       const s = soalCache[idx];
       if (!s) return;
       s.status = status;
-      const { kelas, kodeMapel } = getTargetSoal();
-      const flags = loadSoalFlags(kelas, kodeMapel);
-      flags[String(s.id)] = status;
-      saveSoalFlags(kelas, kodeMapel, flags);
+      const { kelas, kodeMapel, namaMapel } = getTargetSoal();
+      saveBankSoalEntry(kelas, kodeMapel, namaMapel, soalCache);
       renderTabelSoal();
 
       try {
@@ -617,6 +805,8 @@
     function bersihkanCsvSoal() {
       document.getElementById("qCsvText").value = "";
       document.getElementById("qCsvFile").value = "";
+      const wrap = document.getElementById("qPreviewWrap");
+      if (wrap) wrap.classList.add("hidden");
     }
 
     async function loadDashboard() {
@@ -637,6 +827,7 @@
       renderTabelMapel();
       renderTabelJadwal();
       syncMapelDropdown();
+      renderBankSoalChips();
       await loadSoalTarget();
     }
 
@@ -698,10 +889,11 @@
       const raw = document.getElementById("sCsvText").value.trim();
       const kelasDefault = document.getElementById("sCsvKelas").value.trim();
       if (!raw) return alert("Masukkan atau pilih file CSV siswa terlebih dahulu.");
+      const delimiter = detectDelimiter(raw);
       const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
       const list = [];
       for (let i = 0; i < lines.length; i++) {
-        const cols = parseCsvLine(lines[i]);
+        const cols = parseCsvLine(lines[i], delimiter);
         if (i === 0 && /nisn/i.test(cols[0] || "")) continue;
         const nisn = cols[0] || "", nama = cols[1] || "", kelas = cols[2] || kelasDefault, status = cols[3] || "Aktif";
         if (nisn && nama && kelas) list.push({ nisn, nama, kelas, status });
@@ -760,24 +952,28 @@
       if (!pertanyaan) return alert("Isi Pertanyaan terlebih dahulu.");
       const status = document.getElementById("qStatusAwal").value;
 
+      const itemBaru = {
+        id: `SOAL-${kelas.replace(/[^A-Za-z0-9]/g, "").toUpperCase()}-${kodeMapel.toUpperCase()}-${Date.now()}`,
+        kelas,
+        kodeMapel,
+        namaMapel,
+        status,
+        aktif: status === "Kerjakan",
+        pertanyaan,
+        a: document.getElementById("qA").value.trim(),
+        b: document.getElementById("qB").value.trim(),
+        c: document.getElementById("qC").value.trim(),
+        d: document.getElementById("qD").value.trim(),
+        e: document.getElementById("qE").value.trim(),
+        kunci: document.getElementById("qKunci").value,
+        bobot: Number(document.getElementById("qBobot").value) || 10
+      };
+
       try {
-        const res = await apiPost({
-          action: "tambahSoal",
-          kelas,
-          kodeMapel,
-          namaMapel,
-          status,
-          aktif: status === "Kerjakan",
-          pertanyaan,
-          a: document.getElementById("qA").value.trim(),
-          b: document.getElementById("qB").value.trim(),
-          c: document.getElementById("qC").value.trim(),
-          d: document.getElementById("qD").value.trim(),
-          e: document.getElementById("qE").value.trim(),
-          kunci: document.getElementById("qKunci").value,
-          bobot: Number(document.getElementById("qBobot").value) || 10
-        });
+        const res = await apiPost({ action: "tambahSoal", ...itemBaru });
         alert(res.message || "Soal tersimpan.");
+        const current = getBankSoalEntry(kelas, kodeMapel)?.soal || [];
+        saveBankSoalEntry(kelas, kodeMapel, namaMapel, [...current, { ...itemBaru, id: res.id || itemBaru.id }]);
         resetFormSoal();
         await loadDashboard();
       } catch (err) { alert(err.message); }
@@ -789,30 +985,19 @@
       if (!kelas || !kodeMapel) return alert("Pilih Kelas dan Mapel terlebih dahulu.");
       if (!raw) return alert("Pilih file CSV atau tempel isi CSV soal.");
 
-      const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
-      const items = [];
-      for (let i = 0; i < lines.length; i++) {
-        const cols = parseCsvLine(lines[i]);
-        if (i === 0 && /pertanyaan|soal/i.test(cols[0] || "")) continue;
-        const pertanyaan = cols[0] || "";
-        if (!pertanyaan) continue;
-        items.push({
-          kelas,
-          kodeMapel,
-          namaMapel,
-          status: "Kerjakan",
-          aktif: true,
-          pertanyaan,
-          a: cols[1] || "",
-          b: cols[2] || "",
-          c: cols[3] || "",
-          d: cols[4] || "",
-          e: cols[5] || "",
-          kunci: (cols[6] || "A").toUpperCase(),
-          bobot: Number(cols[7]) || 10
-        });
-      }
-      if (!items.length) return alert("Tidak ada baris soal valid di CSV.");
+      const { items: parsed } = parseSoalItemsFromText(raw);
+      if (!parsed.length) return alert("Tidak ada baris soal valid di CSV.");
+
+      const existing = getBankSoalEntry(kelas, kodeMapel)?.soal || [];
+      const items = parsed.map((it, idx) => ({
+        ...it,
+        id: `SOAL-${kelas.replace(/[^A-Za-z0-9]/g, "").toUpperCase()}-${kodeMapel.toUpperCase()}-${String(existing.length + idx + 1).padStart(3, "0")}`,
+        kelas,
+        kodeMapel,
+        namaMapel,
+        status: "Kerjakan",
+        aktif: true
+      }));
 
       try {
         const batchRes = await apiPost({ action: "uploadSoalBatch", kelas, kodeMapel, namaMapel, items });
@@ -825,6 +1010,7 @@
             if (r.success !== false) ok++;
           }
         }
+        saveBankSoalEntry(kelas, kodeMapel, namaMapel, [...existing, ...items]);
         alert(`Selesai upload ${ok} dari ${items.length} soal ke ${kelas} - ${namaMapel}.`);
         bersihkanCsvSoal();
         await loadDashboard();
@@ -946,6 +1132,8 @@
         </table></body></html>`;
       triggerDownload(htmlTable, namaFileRekap("xls"), "application/vnd.ms-excel;charset=utf-8;");
     }
+
+    renderBankSoalChips();
   </script>
 </body>
 </html>
