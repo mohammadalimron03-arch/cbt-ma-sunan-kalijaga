@@ -7,142 +7,83 @@
   <style>
     :root {
       --gold-bright: #fde68a;
-      --gold-mid: #f59e0b;
-      --gold-deep: #b45309;
       --bg-base: #120d04;
-      --glass-nav: rgba(28, 19, 5, 0.78);
-      --glass-card: rgba(34, 23, 6, 0.64);
+      --glass-nav: rgba(28, 19, 5, 0.82);
+      --glass-card: rgba(34, 23, 6, 0.68);
       --glass-inner: rgba(251, 191, 36, 0.08);
       --text: #fffbeb;
       --muted: #fde68a;
-      --border: rgba(251, 191, 36, 0.36);
+      --border: rgba(251, 191, 36, 0.38);
       --header-h: 68px;
     }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
     html, body { margin: 0; min-height: 100%; color: var(--text); background: var(--bg-base); overflow-x: hidden; }
 
-    /* Background 3D Kuning Emas (Tanpa File Gambar) */
     .bg-gold-scene {
-      position: fixed;
-      inset: 0;
-      z-index: -4;
+      position: fixed; inset: 0; z-index: -4;
       background:
         radial-gradient(circle at 50% 14%, rgba(253, 224, 71, 0.26), transparent 42%),
         radial-gradient(circle at 50% 85%, rgba(245, 158, 11, 0.34), transparent 52%),
-        radial-gradient(circle at 15% 45%, rgba(217, 119, 6, 0.22), transparent 45%),
         linear-gradient(170deg, #1a1204 0%, #2c1d07 48%, #1c1205 82%, #0e0902 100%);
     }
     .bg-gold-grid {
-      position: fixed;
-      inset: -28% -18% -12% -18%;
-      z-index: -3;
-      pointer-events: none;
+      position: fixed; inset: -28% -18% -12% -18%; z-index: -3; pointer-events: none;
       transform: perspective(860px) rotateX(60deg) translateY(10%);
-      transform-origin: center center;
       background-image:
         linear-gradient(to right, rgba(251, 191, 36, 0.18) 1px, transparent 1px),
         linear-gradient(to bottom, rgba(251, 191, 36, 0.18) 1px, transparent 1px);
       background-size: 54px 54px;
-      mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.7) 35%, rgba(0,0,0,1) 82%, transparent 100%);
-      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.7) 35%, rgba(0,0,0,1) 82%, transparent 100%);
+      mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.75) 35%, rgba(0,0,0,1) 82%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.75) 35%, rgba(0,0,0,1) 82%, transparent 100%);
     }
     .bg-gold-pcb {
-      position: fixed;
-      inset: 0;
-      z-index: -2;
-      pointer-events: none;
-      opacity: 0.28;
+      position: fixed; inset: 0; z-index: -2; pointer-events: none; opacity: 0.26;
       background-image:
         repeating-linear-gradient(135deg, rgba(253, 224, 71, 0.22) 0px, rgba(253, 224, 71, 0.22) 1.5px, transparent 1.5px, transparent 56px),
         radial-gradient(circle, rgba(251, 191, 36, 0.7) 1.5px, transparent 1.5px);
       background-size: auto, 112px 112px;
     }
     .bg-gold-stage {
-      position: fixed;
-      left: 50%;
-      bottom: -165px;
-      width: min(980px, 150vw);
-      height: 320px;
-      transform: translateX(-50%) perspective(720px) rotateX(64deg);
-      z-index: -1;
-      pointer-events: none;
+      position: fixed; left: 50%; bottom: -165px; width: min(980px, 150vw); height: 320px;
+      transform: translateX(-50%) perspective(720px) rotateX(64deg); z-index: -1; pointer-events: none;
       border-radius: 50%;
       background: radial-gradient(circle, rgba(253, 230, 138, 0.45) 0%, rgba(245, 158, 11, 0.22) 55%, transparent 78%);
       box-shadow: 0 0 70px rgba(245, 158, 11, 0.42), inset 0 0 40px rgba(254, 240, 138, 0.45);
       border: 6px solid rgba(253, 224, 71, 0.48);
     }
 
-    /* Header 3D Fixed di Paling Atas */
     header {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      min-height: var(--header-h);
-      background: var(--glass-nav);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid rgba(253, 224, 71, 0.42);
-      color: var(--text);
-      padding: 10px 18px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      z-index: 60;
-      box-shadow:
-        0 12px 32px rgba(0, 0, 0, 0.55),
-        inset 0 -1px 0 rgba(254, 240, 138, 0.24);
+      position: fixed; top: 0; left: 0; right: 0; min-height: var(--header-h);
+      background: var(--glass-nav); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(253, 224, 71, 0.42); color: var(--text);
+      padding: 10px 18px; display: flex; justify-content: space-between; align-items: center; gap: 10px; z-index: 60;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
     }
     .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
-    .brand img { width: 40px; height: 40px; object-fit: cover; object-position: top; border-radius: 10px; border: 1.5px solid rgba(253, 224, 71, 0.85); box-shadow: 0 0 14px rgba(245, 158, 11, 0.4); flex-shrink: 0; }
+    .brand img { width: 40px; height: 40px; object-fit: cover; object-position: top; border-radius: 10px; border: 1.5px solid rgba(253, 224, 71, 0.85); flex-shrink: 0; }
     .brand strong { display: block; font-size: 14px; color: var(--gold-bright); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .brand-sub { font-size: 11px; color: rgba(254, 243, 199, 0.82); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     .container { max-width: 1220px; margin: calc(var(--header-h) + 18px) auto 48px; padding: 0 14px; }
-
-    /* Kartu 3D Transparan Emas */
     .card {
-      background: var(--glass-card);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 18px;
-      margin-bottom: 16px;
-      box-shadow:
-        0 22px 46px rgba(0, 0, 0, 0.58),
-        0 2px 0 rgba(253, 224, 71, 0.28),
-        inset 0 1px 0 rgba(254, 249, 195, 0.25);
-      transition: transform 0.2s ease, border-color 0.2s ease;
+      background: var(--glass-card); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border); border-radius: 18px; padding: 18px; margin-bottom: 16px;
+      box-shadow: 0 22px 46px rgba(0, 0, 0, 0.58), inset 0 1px 0 rgba(254, 249, 195, 0.25);
     }
-    .card:hover { border-color: rgba(253, 224, 71, 0.62); }
     .hidden { display: none !important; }
     .banner-login { width: 100%; max-height: 200px; object-fit: cover; object-position: top; border-radius: 12px; border: 1px solid var(--border); margin-bottom: 14px; }
     label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px; color: var(--gold-bright); }
     input, select, textarea {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid rgba(251, 191, 36, 0.36);
-      font-size: 14px;
-      background: rgba(18, 12, 4, 0.68);
-      color: #fffbeb;
-      backdrop-filter: blur(8px);
+      width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(251, 191, 36, 0.36);
+      font-size: 14px; background: rgba(18, 12, 4, 0.68); color: #fffbeb;
     }
     input::placeholder, textarea::placeholder { color: rgba(253, 230, 138, 0.45); }
 
-    /* Tombol 3D Emas */
     button {
       background: linear-gradient(145deg, #fde047, #f59e0b 58%, #b45309);
-      color: #1c1203;
-      border: 1px solid rgba(254, 249, 195, 0.65);
-      font-weight: 700;
-      cursor: pointer;
-      padding: 9px 14px;
-      border-radius: 10px;
-      font-size: 13px;
-      white-space: nowrap;
+      color: #1c1203; border: 1px solid rgba(254, 249, 195, 0.65); font-weight: 700; cursor: pointer;
+      padding: 9px 14px; border-radius: 10px; font-size: 13px; white-space: nowrap;
       box-shadow: 0 7px 18px rgba(245, 158, 11, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.55);
-      transition: transform 0.15s ease, filter 0.15s ease;
     }
     button:hover { filter: brightness(1.08); transform: translateY(-1px); }
     button.secondary { background: rgba(251, 191, 36, 0.15); color: var(--gold-bright); border-color: rgba(251, 191, 36, 0.38); box-shadow: none; }
@@ -150,44 +91,24 @@
     button.warn { background: linear-gradient(145deg, #fbbf24, #d97706); color: #1c1203; }
     button.active-mode { outline: 2px solid #fef08a; box-shadow: 0 0 16px rgba(253, 224, 71, 0.5); }
 
-    /* Menu Tab 3D Tetap di Atas Saat Scroll */
     .tabs {
-      position: sticky;
-      top: calc(var(--header-h) + 8px);
-      z-index: 45;
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: none;
-      padding: 8px 10px;
-      margin-bottom: 14px;
-      border-radius: 14px;
-      background: var(--glass-nav);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(253, 224, 71, 0.45);
-      box-shadow:
-        0 14px 30px rgba(0, 0, 0, 0.55),
-        0 3px 0 rgba(146, 64, 14, 0.45),
-        inset 0 1px 0 rgba(254, 249, 195, 0.26);
+      position: sticky; top: calc(var(--header-h) + 8px); z-index: 45;
+      display: flex; gap: 8px; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+      padding: 8px 10px; margin-bottom: 14px; border-radius: 14px;
+      background: var(--glass-nav); backdrop-filter: blur(16px); border: 1px solid rgba(253, 224, 71, 0.45);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55);
     }
     .tabs::-webkit-scrollbar { display: none; }
     .tab-btn { background: rgba(251, 191, 36, 0.12); color: #fef3c7; border-color: rgba(251, 191, 36, 0.24); box-shadow: none; flex-shrink: 0; }
-    .tab-btn.active {
-      background: linear-gradient(145deg, #fef08a, #f59e0b 65%, #b45309);
-      color: #1c1203;
-      border-color: #fef9c3;
-      box-shadow: 0 6px 18px rgba(245, 158, 11, 0.45), inset 0 1px 0 rgba(255,255,255,0.65);
-    }
+    .tab-btn.active { background: linear-gradient(145deg, #fef08a, #f59e0b 65%, #b45309); color: #1c1203; border-color: #fef9c3; }
 
     .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
-    .stat { border: 1px solid var(--border); border-radius: 14px; padding: 14px; background: var(--glass-inner); box-shadow: inset 0 1px 0 rgba(254,249,195,0.18); }
-    .stat .num { font-size: 26px; font-weight: 800; color: var(--gold-bright); text-shadow: 0 0 14px rgba(245, 158, 11, 0.4); }
+    .stat { border: 1px solid var(--border); border-radius: 14px; padding: 14px; background: var(--glass-inner); }
+    .stat .num { font-size: 26px; font-weight: 800; color: var(--gold-bright); }
     .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-bottom: 12px; }
     .row-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 
-    .table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 14px; border: 1px solid var(--border); background: rgba(16, 11, 4, 0.62); backdrop-filter: blur(10px); }
+    .table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 14px; border: 1px solid var(--border); background: rgba(16, 11, 4, 0.62); }
     table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 680px; }
     th, td { border-bottom: 1px solid rgba(251, 191, 36, 0.18); padding: 9px 10px; text-align: left; vertical-align: top; }
     th { background: rgba(69, 44, 9, 0.85); color: var(--gold-bright); font-weight: 700; }
@@ -196,14 +117,13 @@
     .pill-on { background: rgba(34, 197, 94, 0.24); color: #86efac; border: 1px solid rgba(134,239,172,0.45); }
     .pill-off { background: rgba(239, 68, 68, 0.24); color: #fca5a5; border: 1px solid rgba(252,165,165,0.45); }
     .hint { font-size: 12px; color: rgba(254, 243, 199, 0.78); margin-top: 6px; }
-    code { background: rgba(251,191,36,0.16); padding: 2px 6px; border-radius: 5px; color: var(--gold-bright); }
     .vault-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; margin: 10px 0 14px; }
     .vault-box { border: 1px solid var(--border); border-radius: 14px; padding: 12px; background: var(--glass-inner); }
     .vault-box h5 { margin: 0 0 8px; color: var(--gold-bright); font-size: 14px; display: flex; justify-content: space-between; align-items: center; gap: 6px; }
     .panel-soft { background: var(--glass-inner) !important; border: 1px solid var(--border) !important; border-radius: 14px !important; }
     .target-badge { padding: 9px 12px; border-radius: 10px; background: rgba(245, 158, 11, 0.22); border: 1px solid rgba(253, 224, 71, 0.55); color: #fef08a; font-weight: 700; font-size: 13px; }
     hr { margin: 18px 0; border: none; border-top: 1px solid rgba(251, 191, 36, 0.24); }
-    #loading { position: fixed; inset: 0; background: rgba(15, 10, 3, 0.7); backdrop-filter: blur(6px); color: var(--gold-bright); display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 700; z-index: 99; }
+    #loading { position: fixed; inset: 0; background: rgba(15, 10, 3, 0.7); color: var(--gold-bright); display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 700; z-index: 99; }
 
     @media (max-width: 640px) {
       :root { --header-h: 62px; }
@@ -338,7 +258,6 @@
 
       <div id="tab-soal" class="card hidden">
         <h3 style="margin-top:0;">Penyimpanan &amp; Upload Soal per Mapel (Kelas 1, Kelas 2, Kelas 3)</h3>
-
         <div class="form-grid panel-soft" style="padding:12px;">
           <div>
             <label for="qTingkatTarget">1. Penyimpanan Kelas</label>
@@ -465,7 +384,6 @@
   <script>
     const API_URL = "https://script.google.com/macros/s/AKfycbxIbuqqAuinaFeCr0fhjuuzSaCyoMM3DsLdkIzyE78YXbiLdMNCEH4x-q3hRK3NBBfM/exec";
     const VAULT_STORAGE_KEY = "cbt_vault_kelas_1_2_3_v2";
-
     let siswaCache = [], mapelCache = [], nilaiCache = [], soalTampilCache = [];
 
     const esc = v => String(v ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
@@ -488,46 +406,36 @@
       return "KELAS_1";
     }
     const labelTingkat = k => k === "KELAS_2" ? "Kelas 2 (XI)" : k === "KELAS_3" ? "Kelas 3 (XII)" : "Kelas 1 (X)";
-
-    function loadVault() {
-      try {
-        const p = JSON.parse(localStorage.getItem(VAULT_STORAGE_KEY) || "{}");
-        return { KELAS_1: p.KELAS_1 || {}, KELAS_2: p.KELAS_2 || {}, KELAS_3: p.KELAS_3 || {} };
-      } catch { return { KELAS_1: {}, KELAS_2: {}, KELAS_3: {} }; }
-    }
+    const loadVault = () => { try { const p = JSON.parse(localStorage.getItem(VAULT_STORAGE_KEY)||"{}"); return { KELAS_1:p.KELAS_1||{}, KELAS_2:p.KELAS_2||{}, KELAS_3:p.KELAS_3||{} }; } catch { return { KELAS_1:{}, KELAS_2:{}, KELAS_3:{} }; } };
     const saveVault = v => { try { localStorage.setItem(VAULT_STORAGE_KEY, JSON.stringify(v)); } catch {} };
 
     function getTargetUpload() {
-      const tingkat = detectTingkatKey(document.getElementById("qTingkatTarget").value);
-      const kelasDetail = document.getElementById("qKelasDetail").value.trim() || labelTingkat(tingkat);
-      const kodeMapel = document.getElementById("qMapelTarget").value.trim();
-      const m = mapelCache.find(x => String(x.Kode_Mapel || "").trim() === kodeMapel);
+      const tingkat = detectTingkatKey(qTingkatTarget.value);
+      const kelasDetail = qKelasDetail.value.trim() || labelTingkat(tingkat);
+      const kodeMapel = qMapelTarget.value.trim();
+      const m = mapelCache.find(x => String(x.Kode_Mapel||"").trim() === kodeMapel);
       return { tingkat, kelasDetail, kodeMapel, namaMapel: m ? m.Nama_Mapel : kodeMapel };
     }
 
     function onTingkatTargetChange() {
-      const sel = document.getElementById("qMapelTarget");
-      const prev = sel.value;
-      const seen = new Set(), uniq = [];
-      mapelCache.forEach(m => { const k = String(m.Kode_Mapel || "").trim().toUpperCase(); if (k && !seen.has(k)) { seen.add(k); uniq.push(m); } });
-      sel.innerHTML = `<option value="">-- Pilih Mapel --</option>` + uniq.map(m => `<option value="${esc(m.Kode_Mapel)}">${esc(m.Nama_Mapel)} (${esc(m.Kode_Mapel)})</option>`).join("");
-      if (uniq.some(m => String(m.Kode_Mapel) === prev)) sel.value = prev;
+      const prev = qMapelTarget.value, seen = new Set(), uniq = [];
+      mapelCache.forEach(m => { const k = String(m.Kode_Mapel||"").trim().toUpperCase(); if (k && !seen.has(k)) { seen.add(k); uniq.push(m); } });
+      qMapelTarget.innerHTML = `<option value="">-- Pilih Mapel --</option>` + uniq.map(m => `<option value="${esc(m.Kode_Mapel)}">${esc(m.Nama_Mapel)} (${esc(m.Kode_Mapel)})</option>`).join("");
+      if (uniq.some(m => String(m.Kode_Mapel) === prev)) qMapelTarget.value = prev;
       updateTargetInfo();
     }
 
     function updateTargetInfo() {
       const { tingkat, kelasDetail, kodeMapel, namaMapel } = getTargetUpload();
-      document.getElementById("qTargetInfo").textContent = kodeMapel ? `${labelTingkat(tingkat)} • ${namaMapel} (${kelasDetail})` : `${labelTingkat(tingkat)} • Belum pilih mapel`;
+      qTargetInfo.textContent = kodeMapel ? `${labelTingkat(tingkat)} • ${namaMapel} (${kelasDetail})` : `${labelTingkat(tingkat)} • Belum pilih mapel`;
     }
 
     function renderVaultBoxes() {
       const vault = loadVault();
-      ["KELAS_1", "KELAS_2", "KELAS_3"].forEach(tKey => {
+      ["KELAS_1","KELAS_2","KELAS_3"].forEach(tKey => {
         const wrap = document.getElementById("vaultList-" + tKey);
-        const entries = Object.entries(vault[tKey] || {}).filter(([, list]) => Array.isArray(list) && list.length);
-        wrap.innerHTML = entries.length
-          ? entries.map(([kode, list]) => `<button type="button" class="secondary" style="font-size:12px;padding:6px 10px;" onclick="bukaPenyimpanan('${tKey}','${esc(kode)}')">${esc(list[0]?.namaMapel || kode)} (${list.length})</button>`).join("")
-          : `<span class="hint" style="margin:0;">Belum ada soal tersimpan.</span>`;
+        const entries = Object.entries(vault[tKey]||{}).filter(([,l]) => Array.isArray(l) && l.length);
+        wrap.innerHTML = entries.length ? entries.map(([k,l]) => `<button type="button" class="secondary" style="font-size:12px;padding:6px 10px;" onclick="bukaPenyimpanan('${tKey}','${esc(k)}')">${esc(l[0]?.namaMapel||k)} (${l.length})</button>`).join("") : `<span class="hint" style="margin:0;">Belum ada soal tersimpan.</span>`;
       });
     }
 
@@ -538,348 +446,205 @@
     }
 
     function bukaPenyimpanan(tingkat, kodeMapel) {
-      document.getElementById("qTingkatTarget").value = tingkat;
-      onTingkatTargetChange();
-      document.getElementById("qMapelTarget").value = kodeMapel;
-      updateTargetInfo();
-      document.getElementById("viewTingkatFilter").value = tingkat;
-      onViewFilterChange();
-      document.getElementById("viewMapelFilter").value = kodeMapel;
-      renderTabelSoal();
+      qTingkatTarget.value = tingkat; onTingkatTargetChange(); qMapelTarget.value = kodeMapel; updateTargetInfo();
+      viewTingkatFilter.value = tingkat; onViewFilterChange(); viewMapelFilter.value = kodeMapel; renderTabelSoal();
     }
 
     function refreshMapelFilterDropdown() {
-      const vault = loadVault();
-      const viewTingkat = document.getElementById("viewTingkatFilter").value;
-      const sel = document.getElementById("viewMapelFilter");
-      const prev = sel.value;
-      const map = new Map();
-      (viewTingkat === "ALL" ? ["KELAS_1", "KELAS_2", "KELAS_3"] : [viewTingkat]).forEach(tKey => {
-        Object.entries(vault[tKey] || {}).forEach(([kode, list]) => { if (list?.length) map.set(kode, list[0]?.namaMapel || kode); });
-      });
-      sel.innerHTML = `<option value="">Semua Mapel</option>` + Array.from(map.entries()).map(([k, n]) => `<option value="${esc(k)}">${esc(n)} (${esc(k)})</option>`).join("");
-      if (map.has(prev)) sel.value = prev;
+      const vault = loadVault(), vt = viewTingkatFilter.value, prev = viewMapelFilter.value, map = new Map();
+      (vt === "ALL" ? ["KELAS_1","KELAS_2","KELAS_3"] : [vt]).forEach(tKey => Object.entries(vault[tKey]||{}).forEach(([k,l]) => { if (l?.length) map.set(k, l[0]?.namaMapel || k); }));
+      viewMapelFilter.innerHTML = `<option value="">Semua Mapel</option>` + Array.from(map.entries()).map(([k,n]) => `<option value="${esc(k)}">${esc(n)} (${esc(k)})</option>`).join("");
+      if (map.has(prev)) viewMapelFilter.value = prev;
     }
 
     function onViewFilterChange() { refreshMapelFilterDropdown(); renderTabelSoal(); }
 
     function renderTabelSoal() {
-      const vault = loadVault();
-      const vt = document.getElementById("viewTingkatFilter").value;
-      const vm = document.getElementById("viewMapelFilter").value.trim().toUpperCase();
-      const rows = [];
-      (vt === "ALL" ? ["KELAS_1", "KELAS_2", "KELAS_3"] : [vt]).forEach(tKey => {
-        Object.entries(vault[tKey] || {}).forEach(([kode, list]) => {
-          if (vm && kode.toUpperCase() !== vm) return;
-          (list || []).forEach(s => rows.push({ ...s, tingkat: tKey, kodeMapel: kode }));
-        });
-      });
+      const vault = loadVault(), vt = viewTingkatFilter.value, vm = viewMapelFilter.value.trim().toUpperCase(), rows = [];
+      (vt === "ALL" ? ["KELAS_1","KELAS_2","KELAS_3"] : [vt]).forEach(tKey => Object.entries(vault[tKey]||{}).forEach(([k,l]) => { if (vm && k.toUpperCase()!==vm) return; (l||[]).forEach(s => rows.push({ ...s, tingkat:tKey, kodeMapel:k })); }));
       soalTampilCache = rows;
-      document.getElementById("viewSoalSummary").textContent = `Menampilkan ${rows.length} soal.`;
-      document.getElementById("tblSoal").innerHTML = rows.length
-        ? rows.map((s, idx) => {
-            const on = s.status !== "Tidak";
-            return `<tr>
-              <td>${idx + 1}</td>
-              <td><strong>${esc(labelTingkat(s.tingkat))}</strong><div class="hint" style="margin:0;">${esc(s.kelasDetail || "")}</div></td>
-              <td>${esc(s.namaMapel || s.kodeMapel)}</td>
-              <td>${esc(s.pertanyaan || "-")}</td>
-              <td><strong>${esc(s.kunci || "-")}</strong></td>
-              <td><span class="pill ${on ? "pill-on" : "pill-off"}">${on ? "Kerjakan" : "Tidak"}</span></td>
-              <td><div class="row-actions">
-                <button type="button" class="${on ? "active-mode" : "secondary"}" onclick="setStatusSoalTampil(${idx},'Kerjakan')">Kerjakan</button>
-                <button type="button" class="${!on ? "danger active-mode" : "secondary"}" onclick="setStatusSoalTampil(${idx},'Tidak')">Tidak</button>
-              </div></td>
-            </tr>`;
-          }).join("")
-        : `<tr><td colspan="7" style="color:var(--muted);">Belum ada soal.</td></tr>`;
+      viewSoalSummary.textContent = `Menampilkan ${rows.length} soal.`;
+      tblSoal.innerHTML = rows.length ? rows.map((s, i) => {
+        const on = s.status !== "Tidak";
+        return `<tr><td>${i+1}</td><td><strong>${esc(labelTingkat(s.tingkat))}</strong><div class="hint" style="margin:0;">${esc(s.kelasDetail||"")}</div></td><td>${esc(s.namaMapel||s.kodeMapel)}</td><td>${esc(s.pertanyaan||"-")}</td><td><strong>${esc(s.kunci||"-")}</strong></td><td><span class="pill ${on?"pill-on":"pill-off"}">${on?"Kerjakan":"Tidak"}</span></td><td><div class="row-actions"><button type="button" class="${on?"active-mode":"secondary"}" onclick="setStatusSoalTampil(${i},'Kerjakan')">Kerjakan</button><button type="button" class="${!on?"danger active-mode":"secondary"}" onclick="setStatusSoalTampil(${i},'Tidak')">Tidak</button></div></td></tr>`;
+      }).join("") : `<tr><td colspan="7" style="color:var(--muted);">Belum ada soal.</td></tr>`;
     }
 
     async function setStatusSoalTampil(idx, status) {
       const s = soalTampilCache[idx]; if (!s) return;
-      const vault = loadVault();
-      const list = vault[s.tingkat]?.[s.kodeMapel] || [];
-      const target = list.find(x => String(x.id) === String(s.id));
-      if (target) target.status = status;
-      saveVault(vault);
-      renderVaultBoxes(); renderTabelSoal();
-      try { await apiPost({ action: "setStatusSoal", id: s.id, status, aktif: status === "Kerjakan" }, { silent: true }); } catch {}
+      const vault = loadVault(), list = vault[s.tingkat]?.[s.kodeMapel] || [], t = list.find(x => String(x.id) === String(s.id));
+      if (t) t.status = status; saveVault(vault); renderVaultBoxes(); renderTabelSoal();
+      try { await apiPost({ action:"setStatusSoal", id:s.id, status, aktif:status==="Kerjakan" }, { silent:true }); } catch {}
     }
 
     async function sinkronSoalBackend() {
-      const vault = loadVault();
-      const codes = new Set(mapelCache.map(m => String(m.Kode_Mapel || "").trim()).filter(Boolean));
-      ["KELAS_1", "KELAS_2", "KELAS_3"].forEach(t => Object.keys(vault[t] || {}).forEach(k => codes.add(k)));
+      const vault = loadVault(), codes = new Set(mapelCache.map(m => String(m.Kode_Mapel||"").trim()).filter(Boolean));
+      ["KELAS_1","KELAS_2","KELAS_3"].forEach(t => Object.keys(vault[t]||{}).forEach(k => codes.add(k)));
       for (const kodeMapel of codes) {
         try {
-          const res = await apiPost({ action: "getSoalMapel", kodeMapel }, { silent: true });
-          if (res.success && Array.isArray(res.soal) && res.soal.length) {
-            const grp = { KELAS_1: [], KELAS_2: [], KELAS_3: [] };
-            res.soal.forEach((s, i) => {
-              const tKey = detectTingkatKey(s.kelas);
-              grp[tKey].push({
-                id: String(s.id || `${kodeMapel}-${i + 1}`),
-                tingkat: tKey, kelasDetail: String(s.kelas || labelTingkat(tKey)),
-                kodeMapel, namaMapel: String(s.namaMapel || kodeMapel),
-                pertanyaan: String(s.pertanyaan || ""), kunci: String(s.kunci || "A"),
-                bobot: Number(s.bobot) || 10, status: s.status === "Tidak" ? "Tidak" : "Kerjakan"
-              });
-            });
-            ["KELAS_1", "KELAS_2", "KELAS_3"].forEach(t => { if (grp[t].length) { vault[t] = vault[t] || {}; vault[t][kodeMapel] = grp[t]; } });
+          const res = await apiPost({ action:"getSoalMapel", kodeMapel }, { silent:true });
+          if (res?.success && Array.isArray(res.soal) && res.soal.length) {
+            const grp = { KELAS_1:[], KELAS_2:[], KELAS_3:[] };
+            res.soal.forEach((s,i) => { const tKey = detectTingkatKey(s.kelas); grp[tKey].push({ id:String(s.id||`${kodeMapel}-${i+1}`), tingkat:tKey, kelasDetail:String(s.kelas||labelTingkat(tKey)), kodeMapel, namaMapel:String(s.namaMapel||kodeMapel), pertanyaan:String(s.pertanyaan||""), kunci:String(s.kunci||"A"), bobot:Number(s.bobot)||10, status:s.status==="Tidak"?"Tidak":"Kerjakan" }); });
+            ["KELAS_1","KELAS_2","KELAS_3"].forEach(t => { if (grp[t].length) { vault[t]=vault[t]||{}; vault[t][kodeMapel]=grp[t]; } });
           }
         } catch {}
       }
       saveVault(vault); renderVaultBoxes(); refreshMapelFilterDropdown(); renderTabelSoal();
     }
 
-    const detectDelimiter = t => {
-      const l = String(t || "").split(/\r?\n/).find(x => x.trim()) || "";
-      const c = (l.match(/,/g) || []).length, s = (l.match(/;/g) || []).length, tb = (l.match(/\t/g) || []).length;
-      return tb >= s && tb >= c && tb > 0 ? "\t" : s > c ? ";" : ",";
-    };
-
-    function parseCsvLine(line, d = ",") {
-      const out = []; let cur = "", q = false;
-      for (let i = 0; i < line.length; i++) {
-        const ch = line[i];
-        if (ch === '"') { if (q && line[i + 1] === '"') { cur += '"'; i++; } else q = !q; }
-        else if (ch === d && !q) { out.push(cur.trim()); cur = ""; }
-        else cur += ch;
-      }
-      out.push(cur.trim()); return out;
-    }
-
+    const detectDelimiter = t => { const l = String(t||"").split(/\r?\n/).find(x=>x.trim())||""; const c=(l.match(/,/g)||[]).length, s=(l.match(/;/g)||[]).length, tb=(l.match(/\t/g)||[]).length; return tb>=s&&tb>=c&&tb>0?"\t":s>c?";":","; };
+    function parseCsvLine(line, d=",") { const out=[]; let cur="", q=false; for (let i=0;i<line.length;i++){ const ch=line[i]; if(ch==='"'){ if(q&&line[i+1]==='"'){cur+='"';i++;}else q=!q; } else if(ch===d&&!q){out.push(cur.trim());cur="";} else cur+=ch; } out.push(cur.trim()); return out; }
     function parseSoalItemsFromText(raw) {
-      const clean = String(raw || "").replace(/^\uFEFF/, "").trim();
-      if (!clean) return { delimiter: ",", items: [] };
-      const delimiter = detectDelimiter(clean);
-      const lines = clean.split(/\r?\n/).map(x => x.trim()).filter(Boolean);
-      const items = [];
-      for (let i = 0; i < lines.length; i++) {
-        const cols = parseCsvLine(lines[i], delimiter);
-        if (i === 0 && /pertanyaan|soal|no/i.test(cols[0] || "")) continue;
-        const off = (/^\d+$/.test(cols[0] || "") && cols.length >= 8) ? 1 : 0;
-        if (!cols[off]) continue;
-        items.push({
-          pertanyaan: cols[off], a: cols[off+1]||"", b: cols[off+2]||"", c: cols[off+3]||"", d: cols[off+4]||"", e: cols[off+5]||"",
-          kunci: (cols[off+6]||"A").toUpperCase().replace(/[^A-E]/g,"") || "A",
-          bobot: Number(cols[off+7]) > 0 ? Number(cols[off+7]) : 10
-        });
-      }
+      const clean = String(raw||"").replace(/^\uFEFF/,"").trim(); if (!clean) return { delimiter:",", items:[] };
+      const delimiter = detectDelimiter(clean), lines = clean.split(/\r?\n/).map(x=>x.trim()).filter(Boolean), items = [];
+      for (let i=0;i<lines.length;i++){ const c=parseCsvLine(lines[i],delimiter); if(i===0&&/pertanyaan|soal|no/i.test(c[0]||""))continue; const off=(/^\d+$/.test(c[0]||"")&&c.length>=8)?1:0; if(!c[off])continue; items.push({ pertanyaan:c[off], a:c[off+1]||"", b:c[off+2]||"", c:c[off+3]||"", d:c[off+4]||"", e:c[off+5]||"", kunci:(c[off+6]||"A").toUpperCase().replace(/[^A-E]/g,"")||"A", bobot:Number(c[off+7])>0?Number(c[off+7]):10 }); }
       return { delimiter, items };
     }
-
-    function handleSiswaCsvFile(inp) { const f = inp.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = () => document.getElementById("sCsvText").value = String(r.result||"").replace(/^\uFEFF/,""); r.readAsText(f,"UTF-8"); }
-    function handleSoalCsvFile(inp) { const f = inp.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = () => { document.getElementById("qCsvText").value = String(r.result||"").replace(/^\uFEFF/,""); previewSoalCsv(); }; r.readAsText(f,"UTF-8"); }
-
-    function previewSoalCsv() {
-      const { delimiter, items } = parseSoalItemsFromText(document.getElementById("qCsvText").value);
-      const wrap = document.getElementById("qPreviewWrap");
-      if (!items.length) { wrap.classList.add("hidden"); return alert("Tidak ada soal valid."); }
-      document.getElementById("qPreviewInfo").textContent = `Terdeteksi ${items.length} soal (${delimiter === ";" ? ";" : delimiter === "\t" ? "Tab" : ","}).`;
-      document.getElementById("tblPreviewSoal").innerHTML = items.map((s, i) => `<tr><td>${i+1}</td><td>${esc(s.pertanyaan)}</td><td>${esc(s.a)}</td><td>${esc(s.b)}</td><td>${esc(s.c)}</td><td>${esc(s.d)}</td><td>${esc(s.e)}</td><td><strong>${esc(s.kunci)}</strong></td><td>${esc(s.bobot)}</td></tr>`).join("");
-      wrap.classList.remove("hidden");
-    }
-
-    function bersihkanCsvSoal() { document.getElementById("qCsvText").value = ""; document.getElementById("qCsvFile").value = ""; document.getElementById("qPreviewWrap").classList.add("hidden"); }
-    function downloadTemplateSoalCsv() { triggerDownload("pertanyaan,a,b,c,d,e,kunci,bobot\n\"Contoh soal?\",\"A\",\"B\",\"C\",\"D\",\"E\",\"A\",10", "template-soal.csv", "text/csv;charset=utf-8;"); }
+    function handleSiswaCsvFile(inp){const f=inp.files?.[0];if(!f)return;const r=new FileReader();r.onload=()=>sCsvText.value=String(r.result||"").replace(/^\uFEFF/,"");r.readAsText(f,"UTF-8");}
+    function handleSoalCsvFile(inp){const f=inp.files?.[0];if(!f)return;const r=new FileReader();r.onload=()=>{qCsvText.value=String(r.result||"").replace(/^\uFEFF/,"");previewSoalCsv();};r.readAsText(f,"UTF-8");}
+    function previewSoalCsv(){const{delimiter,items}=parseSoalItemsFromText(qCsvText.value);if(!items.length){qPreviewWrap.classList.add("hidden");return alert("Tidak ada soal valid.");}qPreviewInfo.textContent=`Terdeteksi ${items.length} soal (${delimiter===";"?";":delimiter==="\t"?"Tab":","}).`;tblPreviewSoal.innerHTML=items.map((s,i)=>`<tr><td>${i+1}</td><td>${esc(s.pertanyaan)}</td><td>${esc(s.a)}</td><td>${esc(s.b)}</td><td>${esc(s.c)}</td><td>${esc(s.d)}</td><td>${esc(s.e)}</td><td><strong>${esc(s.kunci)}</strong></td><td>${esc(s.bobot)}</td></tr>`).join("");qPreviewWrap.classList.remove("hidden");}
+    function bersihkanCsvSoal(){qCsvText.value="";qCsvFile.value="";qPreviewWrap.classList.add("hidden");}
+    function downloadTemplateSoalCsv(){triggerDownload("pertanyaan,a,b,c,d,e,kunci,bobot\n\"Contoh soal?\",\"A\",\"B\",\"C\",\"D\",\"E\",\"A\",10","template-soal.csv","text/csv;charset=utf-8;");}
 
     async function uploadSoalMassal() {
       const { tingkat, kelasDetail, kodeMapel, namaMapel } = getTargetUpload();
-      const { items: parsed } = parseSoalItemsFromText(document.getElementById("qCsvText").value);
+      const { items: parsed } = parseSoalItemsFromText(qCsvText.value);
       if (!kodeMapel) return alert("Pilih Mapel Target dulu.");
       if (!parsed.length) return alert("CSV soal kosong/tidak valid.");
-
-      const items = parsed.map((it, i) => ({
-        ...it, id: `${tingkat}-${kodeMapel}-${Date.now()}-${i+1}`,
-        tingkat, kelas: kelasDetail, kelasDetail, kodeMapel, namaMapel, status: "Kerjakan", aktif: true
-      }));
-
+      const items = parsed.map((it,i)=>({ ...it, id:`${tingkat}-${kodeMapel}-${Date.now()}-${i+1}`, tingkat, kelas:kelasDetail, kelasDetail, kodeMapel, namaMapel, status:"Kerjakan", aktif:true }));
       try {
-        const res = await apiPost({ action: "uploadSoalBatch", replace: true, tingkat, kelas: kelasDetail, kelasDetail, kodeMapel, namaMapel, items });
-        if (!res.success) return alert(res.message || "Gagal upload.");
-        const vault = loadVault(); vault[tingkat] = vault[tingkat] || {}; vault[tingkat][kodeMapel] = items; saveVault(vault);
-        alert(`Soal lama diganti dengan ${res.inserted ?? items.length} soal baru.`);
+        const res = await apiPost({ action:"uploadSoalBatch", replace:true, tingkat, kelas:kelasDetail, kelasDetail, kodeMapel, namaMapel, items });
+        if (!res?.success) return alert(res?.message||"Gagal upload.");
+        const vault = loadVault(); vault[tingkat]=vault[tingkat]||{}; vault[tingkat][kodeMapel]=items; saveVault(vault);
+        alert(`Soal lama diganti dengan ${res.inserted??items.length} soal baru.`);
         bersihkanCsvSoal(); renderVaultBoxes(); refreshMapelFilterDropdown(); renderTabelSoal();
-      } catch (e) { alert(e.message); }
+      } catch (e) { alert("Gagal upload soal: " + e.message); }
     }
 
     async function tambahSoal() {
       const { tingkat, kelasDetail, kodeMapel, namaMapel } = getTargetUpload();
-      const pertanyaan = document.getElementById("qTeks").value.trim();
+      const pertanyaan = qTeks.value.trim();
       if (!kodeMapel || !pertanyaan) return alert("Pilih Mapel dan isi Pertanyaan.");
-      const status = document.getElementById("qStatusAwal").value;
-      const item = {
-        id: `${tingkat}-${kodeMapel}-${Date.now()}`, tingkat, kelas: kelasDetail, kelasDetail, kodeMapel, namaMapel,
-        status, aktif: status === "Kerjakan", pertanyaan,
-        a: document.getElementById("qA").value.trim(), b: document.getElementById("qB").value.trim(),
-        c: document.getElementById("qC").value.trim(), d: document.getElementById("qD").value.trim(),
-        e: document.getElementById("qE").value.trim(), kunci: document.getElementById("qKunci").value,
-        bobot: Number(document.getElementById("qBobot").value) || 10
-      };
+      const status = qStatusAwal.value;
+      const item = { id:`${tingkat}-${kodeMapel}-${Date.now()}`, tingkat, kelas:kelasDetail, kelasDetail, kodeMapel, namaMapel, status, aktif:status==="Kerjakan", pertanyaan, a:qA.value.trim(), b:qB.value.trim(), c:qC.value.trim(), d:qD.value.trim(), e:qE.value.trim(), kunci:qKunci.value, bobot:Number(qBobot.value)||10 };
       try {
-        const res = await apiPost({ action: "tambahSoal", ...item });
-        alert(res.message || "Soal tersimpan.");
-        const vault = loadVault(); vault[tingkat] = vault[tingkat] || {};
-        vault[tingkat][kodeMapel] = [...(vault[tingkat][kodeMapel] || []), { ...item, id: res.id || item.id }];
-        saveVault(vault);
-        ["qTeks","qA","qB","qC","qD","qE"].forEach(id => document.getElementById(id).value = "");
+        const res = await apiPost({ action:"tambahSoal", ...item });
+        alert(res?.message||"Soal tersimpan.");
+        const vault = loadVault(); vault[tingkat]=vault[tingkat]||{}; vault[tingkat][kodeMapel]=[...(vault[tingkat][kodeMapel]||[]),{...item,id:res?.id||item.id}]; saveVault(vault);
+        ["qTeks","qA","qB","qC","qD","qE"].forEach(id => document.getElementById(id).value="");
         renderVaultBoxes(); refreshMapelFilterDropdown(); renderTabelSoal();
-      } catch (e) { alert(e.message); }
+      } catch (e) { alert("Gagal simpan soal: " + e.message); }
     }
 
     async function loginGuru() {
-      const u = document.getElementById("userInput").value.trim(), p = document.getElementById("passInput").value.trim();
+      const u = userInput.value.trim(), p = passInput.value.trim();
       if (!u || !p) return alert("Isi username & password.");
       try {
-        const d = await apiPost({ action: "loginGuru", username: u, password: p });
-        if (!d.success) return alert(d.message || "Login gagal.");
-        document.getElementById("guruInfo").textContent = `${d.user.nama} (${d.user.username})`;
-        document.getElementById("guruBar").classList.remove("hidden");
-        document.getElementById("loginView").classList.add("hidden");
-        document.getElementById("dashView").classList.remove("hidden");
+        const d = await apiPost({ action:"loginGuru", username:u, password:p });
+        if (!d?.success) return alert(d?.message||"Login gagal.");
+        guruInfo.textContent = `${d.user.nama} (${d.user.username})`;
+        guruBar.classList.remove("hidden"); loginView.classList.add("hidden"); dashView.classList.remove("hidden");
         await loadDashboard();
-      } catch (e) { alert(e.message); }
+      } catch (e) { alert("Gagal login: " + e.message); }
     }
 
-    function logoutGuru() { document.getElementById("guruBar").classList.add("hidden"); document.getElementById("dashView").classList.add("hidden"); document.getElementById("loginView").classList.remove("hidden"); }
+    function logoutGuru() { guruBar.classList.add("hidden"); dashView.classList.add("hidden"); loginView.classList.remove("hidden"); }
 
     function switchTab(name, btn) {
       document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
       if (btn) btn.classList.add("active");
-      ["beranda","siswa","mapel","soal","nilai"].forEach(t => document.getElementById("tab-" + t).classList.toggle("hidden", t !== name));
+      ["beranda","siswa","mapel","soal","nilai"].forEach(t => document.getElementById("tab-"+t).classList.toggle("hidden", t!==name));
       if (name === "nilai") loadNilai();
       if (name === "soal") { onTingkatTargetChange(); renderVaultBoxes(); refreshMapelFilterDropdown(); renderTabelSoal(); }
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      window.scrollTo({ top:0, behavior:"smooth" });
     }
 
     function refreshKelasOptions() {
       const ks = new Set(["X IPA 1","XI IPA 1","XII IPA 1"]);
-      siswaCache.forEach(s => s.Kelas && ks.add(s.Kelas));
-      mapelCache.forEach(m => m.Kelas && ks.add(m.Kelas));
-      nilaiCache.forEach(r => r.Kelas && ks.add(r.Kelas));
+      siswaCache.forEach(s=>s.Kelas&&ks.add(s.Kelas)); mapelCache.forEach(m=>m.Kelas&&ks.add(m.Kelas)); nilaiCache.forEach(r=>r.Kelas&&ks.add(r.Kelas));
       const list = Array.from(ks).sort();
-      document.getElementById("listKelasOpt").innerHTML = list.map(k => `<option value="${esc(k)}"></option>`).join("");
-      ["filterKelasSiswa","filterKelasNilai"].forEach(id => {
-        const sel = document.getElementById(id), prev = sel.value;
-        sel.innerHTML = `<option value="">Semua Kelas</option>` + list.map(k => `<option value="${esc(k)}">${esc(k)}</option>`).join("");
-        if (list.includes(prev)) sel.value = prev;
-      });
-      const ms = new Set();
-      mapelCache.forEach(m => m.Nama_Mapel && ms.add(m.Nama_Mapel));
-      nilaiCache.forEach(r => r.Mapel && ms.add(r.Mapel));
-      const mList = Array.from(ms).sort();
-      const selM = document.getElementById("filterMapelNilai"), prevM = selM.value;
-      selM.innerHTML = `<option value="">Semua Mapel</option>` + mList.map(m => `<option value="${esc(m)}">${esc(m)}</option>`).join("");
-      if (mList.includes(prevM)) selM.value = prevM;
+      listKelasOpt.innerHTML = list.map(k=>`<option value="${esc(k)}"></option>`).join("");
+      ["filterKelasSiswa","filterKelasNilai"].forEach(id=>{const sel=document.getElementById(id),prev=sel.value;sel.innerHTML=`<option value="">Semua Kelas</option>`+list.map(k=>`<option value="${esc(k)}">${esc(k)}</option>`).join("");if(list.includes(prev))sel.value=prev;});
+      const ms = new Set(); mapelCache.forEach(m=>m.Nama_Mapel&&ms.add(m.Nama_Mapel)); nilaiCache.forEach(r=>r.Mapel&&ms.add(r.Mapel));
+      const mList = Array.from(ms).sort(), prevM = filterMapelNilai.value;
+      filterMapelNilai.innerHTML = `<option value="">Semua Mapel</option>`+mList.map(m=>`<option value="${esc(m)}">${esc(m)}</option>`).join("");
+      if (mList.includes(prevM)) filterMapelNilai.value = prevM;
     }
 
     async function loadDashboard() {
-      const d = await apiPost({ action: "getDashboardGuru" });
-      if (!d.success) return alert(d.message || "Gagal memuat.");
-      document.getElementById("stSiswa").textContent = d.stats?.totalSiswa ?? 0;
-      document.getElementById("stMapel").textContent = d.stats?.totalMapel ?? 0;
-      document.getElementById("stPost").textContent = d.stats?.mapelPost ?? 0;
-      document.getElementById("stSoal").textContent = d.stats?.totalSoal ?? 0;
-      siswaCache = d.siswa || []; mapelCache = d.mapel || [];
-      refreshKelasOptions(); renderTabelSiswa(); renderTabelMapel();
-      onTingkatTargetChange(); renderVaultBoxes(); refreshMapelFilterDropdown(); renderTabelSoal();
+      try {
+        const d = await apiPost({ action:"getDashboardGuru" });
+        if (!d?.success) return alert(d?.message||"Gagal memuat.");
+        stSiswa.textContent = d.stats?.totalSiswa ?? 0; stMapel.textContent = d.stats?.totalMapel ?? 0;
+        stPost.textContent = d.stats?.mapelPost ?? 0; stSoal.textContent = d.stats?.totalSoal ?? 0;
+        siswaCache = d.siswa||[]; mapelCache = d.mapel||[];
+        refreshKelasOptions(); renderTabelSiswa(); renderTabelMapel();
+        onTingkatTargetChange(); renderVaultBoxes(); refreshMapelFilterDropdown(); renderTabelSoal();
+      } catch (e) { alert("Gagal memuat dashboard: " + e.message); }
     }
 
     function renderTabelSiswa() {
-      const k = document.getElementById("filterKelasSiswa").value.trim().toLowerCase();
-      const rows = k ? siswaCache.filter(s => String(s.Kelas||"").toLowerCase() === k) : siswaCache;
-      document.getElementById("tblSiswa").innerHTML = rows.length
-        ? rows.map(s => `<tr><td>${esc(s.NISN)}</td><td>${esc(s.Nama)}</td><td>${esc(s.Kelas)}</td><td>${esc(s.Status)}</td></tr>`).join("")
-        : `<tr><td colspan="4" style="color:var(--muted);">Belum ada siswa.</td></tr>`;
+      const k = filterKelasSiswa.value.trim().toLowerCase(), rows = k ? siswaCache.filter(s=>String(s.Kelas||"").toLowerCase()===k) : siswaCache;
+      tblSiswa.innerHTML = rows.length ? rows.map(s=>`<tr><td>${esc(s.NISN)}</td><td>${esc(s.Nama)}</td><td>${esc(s.Kelas)}</td><td>${esc(s.Status)}</td></tr>`).join("") : `<tr><td colspan="4" style="color:var(--muted);">Belum ada siswa.</td></tr>`;
     }
 
     function renderTabelMapel() {
-      const tbody = document.getElementById("tblMapel");
-      if (!mapelCache.length) {
-        tbody.innerHTML = `<tr><td colspan="8" style="color:var(--muted);">Belum ada mapel.</td></tr>`;
-        return;
-      }
-      tbody.innerHTML = mapelCache.map((m, idx) => {
-        const isPost = String(m.Status_Post || "").trim().toUpperCase() === "POST";
-        return `<tr>
-          <td>${esc(m.Kode_Mapel)}</td>
-          <td>${esc(m.Nama_Mapel)}</td>
-          <td>${esc(m.Guru_Pengampu)}</td>
-          <td>${esc(m.Kelas)}</td>
-          <td>${esc(m.Durasi)} mnt</td>
-          <td><span class="pill ${isPost ? "pill-on" : "pill-off"}">${isPost ? "POST" : "TIDAK"}</span></td>
-          <td><div class="row-actions">
-            <button type="button" class="${isPost ? "active-mode" : "secondary"}" onclick="setPostMapelByIndex(${idx},'POST')">POST</button>
-            <button type="button" class="${!isPost ? "danger active-mode" : "secondary"}" onclick="setPostMapelByIndex(${idx},'TIDAK')">TIDAK</button>
-          </div></td>
-          <td><button type="button" class="danger" onclick="hapusMapel('${esc(m.Kode_Mapel)}')">Hapus</button></td>
-        </tr>`;
+      if (!mapelCache.length) { tblMapel.innerHTML=`<tr><td colspan="8" style="color:var(--muted);">Belum ada mapel.</td></tr>`; return; }
+      tblMapel.innerHTML = mapelCache.map((m,idx)=>{
+        const isPost = String(m.Status_Post||"").trim().toUpperCase()==="POST";
+        return `<tr><td>${esc(m.Kode_Mapel)}</td><td>${esc(m.Nama_Mapel)}</td><td>${esc(m.Guru_Pengampu)}</td><td>${esc(m.Kelas)}</td><td>${esc(m.Durasi)} mnt</td><td><span class="pill ${isPost?"pill-on":"pill-off"}">${isPost?"POST":"TIDAK"}</span></td><td><div class="row-actions"><button type="button" class="${isPost?"active-mode":"secondary"}" onclick="setPostMapelByIndex(${idx},'POST')">POST</button><button type="button" class="${!isPost?"danger active-mode":"secondary"}" onclick="setPostMapelByIndex(${idx},'TIDAK')">TIDAK</button></div></td><td><button type="button" class="danger" onclick="hapusMapel('${esc(m.Kode_Mapel)}')">Hapus</button></td></tr>`;
       }).join("");
     }
 
     async function setPostMapelByIndex(idx, statusPost) {
-      const m = mapelCache[idx];
-      if (!m) return;
+      const m = mapelCache[idx]; if (!m) return;
       try {
-        const res = await apiPost({
-          action: "setStatusMapel",
-          kode: String(m.Kode_Mapel || "").trim(),
-          kelas: String(m.Kelas || "").trim(),
-          statusPost
-        });
-        if (!res || !res.success) return alert(res?.message || "Gagal mengubah status POST/TIDAK.");
-        m.Status_Post = statusPost;
-        renderTabelMapel();
-        await loadDashboard();
+        const res = await apiPost({ action:"setStatusMapel", kode:String(m.Kode_Mapel||"").trim(), kelas:String(m.Kelas||"").trim(), statusPost });
+        if (!res?.success) return alert(res?.message||"Gagal mengubah status POST/TIDAK.");
+        m.Status_Post = statusPost; renderTabelMapel(); await loadDashboard();
       } catch (e) { alert("Error klik POST/TIDAK: " + e.message); }
     }
 
-    function resetFormSiswa() { ["sNisn","sNama","sKelas"].forEach(id => document.getElementById(id).value = ""); }
+    function resetFormSiswa(){["sNisn","sNama","sKelas"].forEach(id=>document.getElementById(id).value="");}
     async function tambahSiswa() {
-      const nisn = sNisn.value.trim(), nama = sNama.value.trim(), kelas = sKelas.value.trim(), status = sStatus.value;
-      if (!nisn || !nama || !kelas) return alert("Lengkapi data siswa.");
-      const res = await apiPost({ action: "tambahSiswa", nisn, nama, kelas, status });
-      alert(res.message || "Tersimpan."); resetFormSiswa(); await loadDashboard();
+      const nisn=sNisn.value.trim(), nama=sNama.value.trim(), kelas=sKelas.value.trim(), status=sStatus.value;
+      if(!nisn||!nama||!kelas) return alert("Lengkapi data siswa.");
+      try { const res = await apiPost({ action:"tambahSiswa", nisn, nama, kelas, status }); alert(res?.message||"Tersimpan."); resetFormSiswa(); await loadDashboard(); }
+      catch (e) { alert("Gagal simpan siswa: " + e.message); }
     }
 
     async function uploadSiswaMassal() {
-      const raw = sCsvText.value.trim(), kd = sCsvKelas.value.trim();
-      if (!raw) return alert("CSV kosong.");
-      const d = detectDelimiter(raw), lines = raw.split(/\r?\n/).map(x=>x.trim()).filter(Boolean), list = [];
-      for (let i = 0; i < lines.length; i++) {
-        const c = parseCsvLine(lines[i], d);
-        if (i === 0 && /nisn/i.test(c[0]||"")) continue;
-        if (c[0] && c[1] && (c[2]||kd)) list.push({ nisn: c[0], nama: c[1], kelas: c[2]||kd, status: c[3]||"Aktif" });
-      }
-      for (const item of list) await apiPost({ action: "tambahSiswa", ...item }, { silent: true });
-      alert(`Upload ${list.length} siswa selesai.`); sCsvText.value = ""; await loadDashboard();
+      const raw=sCsvText.value.trim(), kd=sCsvKelas.value.trim(); if(!raw) return alert("CSV kosong.");
+      const d=detectDelimiter(raw), lines=raw.split(/\r?\n/).map(x=>x.trim()).filter(Boolean), list=[];
+      for(let i=0;i<lines.length;i++){const c=parseCsvLine(lines[i],d);if(i===0&&/nisn/i.test(c[0]||""))continue;if(c[0]&&c[1]&&(c[2]||kd))list.push({nisn:c[0],nama:c[1],kelas:c[2]||kd,status:c[3]||"Aktif"});}
+      if(!list.length) return alert("Tidak ada baris siswa valid.");
+      try { for(const item of list) await apiPost({action:"tambahSiswa",...item},{silent:true}); alert(`Upload ${list.length} siswa selesai.`); sCsvText.value=""; await loadDashboard(); }
+      catch (e) { alert("Gagal upload siswa: " + e.message); }
     }
 
-    function resetFormMapel() { ["mKode","mNama","mGuru","mKelas"].forEach(id => document.getElementById(id).value = ""); mDurasi.value = 60; }
+    function resetFormMapel(){["mKode","mNama","mGuru","mKelas"].forEach(id=>document.getElementById(id).value="");mDurasi.value=60;}
     async function tambahMapel() {
-      const kode = mKode.value.trim(), nama = mNama.value.trim(), guru = mGuru.value.trim(), kelas = mKelas.value.trim(), statusPost = mPost.value, durasi = Number(mDurasi.value)||60;
-      if (!kode || !nama) return alert("Lengkapi Kode & Nama Mapel.");
-      const res = await apiPost({ action: "crudMapel", mode: "tambah", kode, nama, guru, kelas, statusPost, durasi });
-      alert(res.message || "Mapel tersimpan."); resetFormMapel(); await loadDashboard();
+      const kode=mKode.value.trim(), nama=mNama.value.trim(), guru=mGuru.value.trim(), kelas=mKelas.value.trim(), statusPost=mPost.value, durasi=Number(mDurasi.value)||60;
+      if(!kode||!nama) return alert("Lengkapi Kode & Nama Mapel.");
+      try { const res = await apiPost({ action:"crudMapel", mode:"tambah", kode, nama, guru, kelas, statusPost, durasi }); alert(res?.message||"Mapel tersimpan."); resetFormMapel(); await loadDashboard(); }
+      catch (e) { alert("Gagal simpan mapel: " + e.message); }
     }
-    async function hapusMapel(kode) { if (!confirm(`Hapus ${kode}?`)) return; await apiPost({ action: "crudMapel", mode: "hapus", kode }); await loadDashboard(); }
+    async function hapusMapel(kode) {
+      if(!confirm(`Hapus ${kode}?`)) return;
+      try { const res = await apiPost({ action:"crudMapel", mode:"hapus", kode }); if(!res?.success) return alert(res?.message||"Gagal hapus."); await loadDashboard(); }
+      catch (e) { alert("Gagal hapus mapel: " + e.message); }
+    }
 
     async function loadNilai() {
-      const res = await apiPost({ action: "getRekapNilai" });
-      if (res.success) { nilaiCache = res.data || []; refreshKelasOptions(); renderTabelNilai(); }
+      try { const res = await apiPost({ action:"getRekapNilai" }); if(res?.success){nilaiCache=res.data||[];refreshKelasOptions();renderTabelNilai();} else alert(res?.message||"Gagal memuat nilai."); }
+      catch (e) { alert("Gagal memuat nilai: " + e.message); }
     }
-    const getFilteredNilai = () => {
-      const k = filterKelasNilai.value.trim().toLowerCase(), m = filterMapelNilai.value.trim().toLowerCase();
-      return nilaiCache.filter(r => (!k || String(r.Kelas||"").toLowerCase()===k) && (!m || String(r.Mapel||"").toLowerCase()===m));
-    };
-    function renderTabelNilai() {
-      const rows = getFilteredNilai();
-      tblNilai.innerHTML = rows.length ? rows.map(r => `<tr><td>${esc(r.NISN)}</td><td>${esc(r.Nama)}</td><td>${esc(r.Kelas)}</td><td>${esc(r.Mapel)}</td><td>${esc(r.Benar)}</td><td>${esc(r.Salah)}</td><td><strong>${esc(r.Nilai_Akhir)}</strong></td><td>${esc(r.Waktu)}</td></tr>`).join("") : `<tr><td colspan="8" style="color:var(--muted);">Belum ada nilai.</td></tr>`;
-    }
-    function triggerDownload(c, fn, mime) { const b = new Blob([c],{type:mime}); const u = URL.createObjectURL(b); const a = document.createElement("a"); a.href=u; a.download=fn; a.click(); URL.revokeObjectURL(u); }
-    function downloadNilaiCsv() { const rows = getFilteredNilai(); if (!rows.length) return; const h = ["NISN","Nama","Kelas","Mapel","Benar","Salah","Nilai_Akhir","Waktu"]; triggerDownload("\uFEFF"+[h.join(","),...rows.map(r=>h.map(k=>`"${String(r[k]??"").replace(/"/g,'""')}"`).join(","))].join("\n"),"rekap-nilai.csv","text/csv;charset=utf-8;"); }
-    function downloadNilaiExcel() { const rows = getFilteredNilai(); if (!rows.length) return; triggerDownload(`<html><head><meta charset="UTF-8"/></head><body><table border="1"><tr><th>NISN</th><th>Nama</th><th>Kelas</th><th>Mapel</th><th>Benar</th><th>Salah</th><th>Nilai</th><th>Waktu</th></tr>${rows.map(r=>`<tr><td>${esc(r.NISN)}</td><td>${esc(r.Nama)}</td><td>${esc(r.Kelas)}</td><td>${esc(r.Mapel)}</td><td>${esc(r.Benar)}</td><td>${esc(r.Salah)}</td><td>${esc(r.Nilai_Akhir)}</td><td>${esc(r.Waktu)}</td></tr>`).join("")}</table></body></html>`,"rekap-nilai.xls","application/vnd.ms-excel;charset=utf-8;"); }
+    const getFilteredNilai = () => { const k=filterKelasNilai.value.trim().toLowerCase(), m=filterMapelNilai.value.trim().toLowerCase(); return nilaiCache.filter(r=>(!k||String(r.Kelas||"").toLowerCase()===k)&&(!m||String(r.Mapel||"").toLowerCase()===m)); };
+    function renderTabelNilai(){const rows=getFilteredNilai();tblNilai.innerHTML=rows.length?rows.map(r=>`<tr><td>${esc(r.NISN)}</td><td>${esc(r.Nama)}</td><td>${esc(r.Kelas)}</td><td>${esc(r.Mapel)}</td><td>${esc(r.Benar)}</td><td>${esc(r.Salah)}</td><td><strong>${esc(r.Nilai_Akhir)}</strong></td><td>${esc(r.Waktu)}</td></tr>`).join(""):`<tr><td colspan="8" style="color:var(--muted);">Belum ada nilai.</td></tr>`;}
+    function triggerDownload(c,fn,mime){const b=new Blob([c],{type:mime});const u=URL.createObjectURL(b);const a=document.createElement("a");a.href=u;a.download=fn;a.click();URL.revokeObjectURL(u);}
+    function downloadNilaiCsv(){const rows=getFilteredNilai();if(!rows.length)return alert("Tidak ada data nilai.");const h=["NISN","Nama","Kelas","Mapel","Benar","Salah","Nilai_Akhir","Waktu"];triggerDownload("\uFEFF"+[h.join(","),...rows.map(r=>h.map(k=>`"${String(r[k]??"").replace(/"/g,'""')}"`).join(","))].join("\n"),"rekap-nilai.csv","text/csv;charset=utf-8;");}
+    function downloadNilaiExcel(){const rows=getFilteredNilai();if(!rows.length)return alert("Tidak ada data nilai.");triggerDownload(`<html><head><meta charset="UTF-8"/></head><body><table border="1"><tr><th>NISN</th><th>Nama</th><th>Kelas</th><th>Mapel</th><th>Benar</th><th>Salah</th><th>Nilai</th><th>Waktu</th></tr>${rows.map(r=>`<tr><td>${esc(r.NISN)}</td><td>${esc(r.Nama)}</td><td>${esc(r.Kelas)}</td><td>${esc(r.Mapel)}</td><td>${esc(r.Benar)}</td><td>${esc(r.Salah)}</td><td>${esc(r.Nilai_Akhir)}</td><td>${esc(r.Waktu)}</td></tr>`).join("")}</table></body></html>`,"rekap-nilai.xls","application/vnd.ms-excel;charset=utf-8;");}
 
     onTingkatTargetChange(); renderVaultBoxes(); refreshMapelFilterDropdown(); renderTabelSoal();
   </script>
