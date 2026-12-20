@@ -28,6 +28,7 @@
     label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px; color: var(--gold-bright); }
     input, select, textarea { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); font-size: 14px; background: rgba(18,12,4,.78); color: #fffbeb; }
     button { background: linear-gradient(145deg, #fde047, #f59e0b 58%, #b45309); color: #1c1203; border: 1px solid rgba(254,249,195,.65); font-weight: 700; cursor: pointer; padding: 9px 14px; border-radius: 10px; font-size: 13px; white-space: nowrap; }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
     button.secondary { background: rgba(251,191,36,.16); color: var(--gold-bright); }
     button.danger { background: linear-gradient(145deg, #f87171, #dc2626); color: #fff; border-color: rgba(254,202,202,.5); }
     button.warn { background: linear-gradient(145deg, #fbbf24, #d97706); color: #1c1203; }
@@ -135,6 +136,7 @@
           <button type="button" id="btnSimpanMapel">Simpan Mapel</button>
           <button type="button" class="secondary" id="btnResetMapel">Bersihkan</button>
         </div>
+        <div id="mapelMsg" class="status-msg"></div>
         <hr />
         <div class="table-wrap"><table><thead><tr><th>Kode</th><th>Mapel</th><th>Guru</th><th>Kelas</th><th>Durasi</th><th>Status</th><th>Aksi</th><th>Hapus</th></tr></thead><tbody id="tblMapel"></tbody></table></div>
       </div>
@@ -176,20 +178,28 @@
 
     let siswaCache = [], mapelCache = [], nilaiCache = [];
 
+    const getKodeMapel = m => String(m?.Kode_Mapel ?? m?.kode_mapel ?? m?.kode ?? "").trim();
+    const getKelasMapel = m => String(m?.Kelas ?? m?.kelas ?? "").trim();
+    const getStatusPost = m => String(m?.Status_Post ?? m?.status_post ?? m?.statusPost ?? "").trim().toUpperCase();
+
     async function apiPost(payload, { silent = false } = {}) {
       if (!silent) setLoading(true);
       try {
-        const res = await fetch(API_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) });
+        const res = await fetch(API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
         const text = await res.text();
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         try { return JSON.parse(text); }
-        catch { throw new Error("Respon bukan JSON (cek deployment Apps Script)."); }
+        catch { throw new Error("Respon bukan JSON: " + text.slice(0, 120)); }
       } finally { if (!silent) setLoading(false); }
     }
 
     async function cekApiGuru() {
       $("loginStatusGuru").textContent = "Mengecek koneksi...";
-      try { const r = await fetch(API_URL); $("loginStatusGuru").textContent = `HTTP ${r.status} • ${(await r.text()).slice(0,90)}`; }
+      try { const r = await fetch(API_URL); $("loginStatusGuru").textContent = `HTTP ${r.status} • ${(await r.text()).slice(0,120)}`; }
       catch (e) { $("loginStatusGuru").textContent = "Gagal: " + e.message; }
     }
 
@@ -216,7 +226,7 @@
     function refreshKelas() {
       const ks = new Set(["X IPA 1","XI IPA 1","XII IPA 1"]);
       siswaCache.forEach(s => s.Kelas && ks.add(s.Kelas));
-      mapelCache.forEach(m => m.Kelas && ks.add(m.Kelas));
+      mapelCache.forEach(m => getKelasMapel(m) && ks.add(getKelasMapel(m)));
       const list = Array.from(ks).sort();
       $("listKelasOpt").innerHTML = list.map(k => `<option value="${esc(k)}"></option>`).join("");
       ["filterKelasSiswa","filterKelasNilai"].forEach(id => {
@@ -225,8 +235,8 @@
         if (list.includes(prev)) el.value = prev;
       });
       const seen = new Set(), uniq = [];
-      mapelCache.forEach(m => { const k = String(m.Kode_Mapel||"").trim().toUpperCase(); if (k && !seen.has(k)) { seen.add(k); uniq.push(m); } });
-      $("qMapelTarget").innerHTML = `<option value="">-- Pilih Mapel --</option>` + uniq.map(m => `<option value="${esc(m.Kode_Mapel)}">${esc(m.Nama_Mapel)} (${esc(m.Kode_Mapel)})</option>`).join("");
+      mapelCache.forEach(m => { const k = getKodeMapel(m).toUpperCase(); if (k && !seen.has(k)) { seen.add(k); uniq.push(m); } });
+      $("qMapelTarget").innerHTML = `<option value="">-- Pilih Mapel --</option>` + uniq.map(m => `<option value="${esc(getKodeMapel(m))}">${esc(m.Nama_Mapel || m.nama_mapel || getKodeMapel(m))} (${esc(getKodeMapel(m))})</option>`).join("");
     }
 
     async function loadDashboard() {
@@ -250,15 +260,16 @@
 
     function renderMapel() {
       $("tblMapel").innerHTML = mapelCache.length ? mapelCache.map((m, idx) => {
-        const isPost = String(m.Status_Post||"").trim().toUpperCase() === "POST";
+        const isPost = getStatusPost(m) === "POST";
+        const kode = getKodeMapel(m);
         return `<tr>
-          <td>${esc(m.Kode_Mapel)}</td><td>${esc(m.Nama_Mapel)}</td><td>${esc(m.Guru_Pengampu)}</td><td>${esc(m.Kelas)}</td><td>${esc(m.Durasi)} mnt</td>
+          <td>${esc(kode)}</td><td>${esc(m.Nama_Mapel || m.nama_mapel || "-")}</td><td>${esc(m.Guru_Pengampu || m.guru || "-")}</td><td>${esc(getKelasMapel(m))}</td><td>${esc(m.Durasi || m.durasi || 60)} mnt</td>
           <td><span class="pill ${isPost?"pill-on":"pill-off"}">${isPost?"POST":"TIDAK"}</span></td>
           <td><div class="row-actions">
             <button type="button" class="btn-post ${isPost?"active-mode":"secondary"}" data-idx="${idx}" data-val="POST">POST</button>
             <button type="button" class="btn-post ${!isPost?"danger active-mode":"secondary"}" data-idx="${idx}" data-val="TIDAK">TIDAK</button>
           </div></td>
-          <td><button type="button" class="danger btn-del-mapel" data-kode="${esc(m.Kode_Mapel)}">Hapus</button></td>
+          <td><button type="button" class="danger btn-del-mapel" data-kode="${esc(kode)}">Hapus</button></td>
         </tr>`;
       }).join("") : `<tr><td colspan="8">Belum ada mapel.</td></tr>`;
     }
@@ -333,18 +344,34 @@
     $("tblMapel").addEventListener("click", async e => {
       const postBtn = e.target.closest(".btn-post");
       if (postBtn) {
-        const m = mapelCache[Number(postBtn.dataset.idx)]; if (!m) return;
+        const idx = Number(postBtn.dataset.idx);
+        const m = mapelCache[idx];
+        const statusPost = postBtn.dataset.val;
+        if (!m) return;
+        const kode = getKodeMapel(m);
+        const kelas = getKelasMapel(m);
+        $("mapelMsg").textContent = `Mengubah ${kode} (${kelas}) ke ${statusPost}...`;
         try {
-          const r = await apiPost({ action: "setStatusMapel", kode: m.Kode_Mapel, kelas: m.Kelas, statusPost: postBtn.dataset.val });
-          if (!r?.success) return alert(r?.message || "Gagal ubah status.");
+          const r = await apiPost({ action: "setStatusMapel", kode, kelas, statusPost });
+          if (!r?.success) {
+            $("mapelMsg").textContent = `Gagal dari server: ${r?.message || "status tidak berubah"}`;
+            return alert(r?.message || "Gagal ubah status POST/TIDAK.");
+          }
+          m.Status_Post = statusPost;
+          renderMapel();
+          $("mapelMsg").textContent = `Berhasil: ${kode} menjadi ${statusPost}.`;
           await loadDashboard();
-        } catch (err) { alert("Error: " + err.message); }
+        } catch (err) {
+          $("mapelMsg").textContent = `Error POST: ${err.message}`;
+          alert("Error klik POST/TIDAK: " + err.message);
+        }
         return;
       }
+
       const delBtn = e.target.closest(".btn-del-mapel");
       if (delBtn && confirm(`Hapus ${delBtn.dataset.kode}?`)) {
         try { await apiPost({ action: "crudMapel", mode: "hapus", kode: delBtn.dataset.kode }); await loadDashboard(); }
-        catch (err) { alert("Error: " + err.message); }
+        catch (err) { alert("Error hapus: " + err.message); }
       }
     });
   </script>
