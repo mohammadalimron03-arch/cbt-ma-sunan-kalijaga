@@ -278,7 +278,7 @@
   <datalist id="listKelasOpt"></datalist>
 
   <script>
-    const API_URL = "https://script.google.com/macros/s/AKfycbz7w6GwKdswpNzWLzgMGD9Zehz4ony2S892H6a-_XHBrRr9JA_wD2KgHiJtWRngEOlO/exec";
+    const API_URL = "https://script.google.com/macros/s/AKfycbxIbuqqAuinaFeCr0fhjuuzSaCyoMM3DsLdkIzyE78YXbiLdMNCEH4x-q3hRK3NBBfM/exec";
     const VAULT_STORAGE_KEY = "cbt_vault_kelas_1_2_3_v2";
 
     let siswaCache = [], mapelCache = [], nilaiCache = [], soalTampilCache = [];
@@ -609,28 +609,48 @@
     }
 
     function renderTabelMapel() {
-      document.getElementById("tblMapel").innerHTML = mapelCache.length
-        ? mapelCache.map(m => {
-            const isPost = m.Status_Post === "POST";
-            return `<tr>
-              <td>${esc(m.Kode_Mapel)}</td><td>${esc(m.Nama_Mapel)}</td><td>${esc(m.Guru_Pengampu)}</td><td>${esc(m.Kelas)}</td><td>${esc(m.Durasi)} mnt</td>
-              <td><span class="pill ${isPost ? "pill-on" : "pill-off"}">${isPost ? "POST" : "TIDAK"}</span></td>
-              <td><div class="row-actions">
-                <button type="button" class="${isPost ? "active-mode" : "secondary"}" onclick="setPostMapel('${esc(m.Kode_Mapel)}','${esc(m.Kelas)}','POST')">POST</button>
-                <button type="button" class="${!isPost ? "danger active-mode" : "secondary"}" onclick="setPostMapel('${esc(m.Kode_Mapel)}','${esc(m.Kelas)}','TIDAK')">TIDAK</button>
-              </div></td>
-              <td><button type="button" class="danger" onclick="hapusMapel('${esc(m.Kode_Mapel)}')">Hapus</button></td>
-            </tr>`;
-          }).join("")
-        : `<tr><td colspan="8" style="color:var(--muted);">Belum ada mapel.</td></tr>`;
+      const tbody = document.getElementById("tblMapel");
+      if (!mapelCache.length) {
+        tbody.innerHTML = `<tr><td colspan="8" style="color:var(--muted);">Belum ada mapel.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = mapelCache.map((m, idx) => {
+        const isPost = String(m.Status_Post || "").trim().toUpperCase() === "POST";
+        return `<tr>
+          <td>${esc(m.Kode_Mapel)}</td>
+          <td>${esc(m.Nama_Mapel)}</td>
+          <td>${esc(m.Guru_Pengampu)}</td>
+          <td>${esc(m.Kelas)}</td>
+          <td>${esc(m.Durasi)} mnt</td>
+          <td><span class="pill ${isPost ? "pill-on" : "pill-off"}">${isPost ? "POST" : "TIDAK"}</span></td>
+          <td><div class="row-actions">
+            <button type="button" class="${isPost ? "active-mode" : "secondary"}" onclick="setPostMapelByIndex(${idx},'POST')">POST</button>
+            <button type="button" class="${!isPost ? "danger active-mode" : "secondary"}" onclick="setPostMapelByIndex(${idx},'TIDAK')">TIDAK</button>
+          </div></td>
+          <td><button type="button" class="danger" onclick="hapusMapel('${esc(m.Kode_Mapel)}')">Hapus</button></td>
+        </tr>`;
+      }).join("");
     }
 
-    async function setPostMapel(kode, kelas, statusPost) {
+    async function setPostMapelByIndex(idx, statusPost) {
+      const m = mapelCache[idx];
+      if (!m) return;
       try {
-        const res = await apiPost({ action: "setStatusMapel", kode, kelas, statusPost });
-        if (!res.success) return alert(res.message || "Gagal.");
+        const res = await apiPost({
+          action: "setStatusMapel",
+          kode: String(m.Kode_Mapel || "").trim(),
+          kelas: String(m.Kelas || "").trim(),
+          statusPost
+        });
+        if (!res || !res.success) {
+          return alert(res?.message || "Gagal mengubah status POST/TIDAK.");
+        }
+        m.Status_Post = statusPost;
+        renderTabelMapel();
         await loadDashboard();
-      } catch (e) { alert(e.message); }
+      } catch (e) {
+        alert("Error klik POST/TIDAK: " + e.message);
+      }
     }
 
     function resetFormSiswa() { ["sNisn","sNama","sKelas"].forEach(id => document.getElementById(id).value = ""); }
